@@ -9,7 +9,7 @@
 
 Estávamos gerando os **8 produtores** (`assets/02_personagens/produtores/`) usando `supervisor_marta.png`, `tecnico_junior.png` e `teste_valdir.png` como referências de estilo, escala e enquadramento.
 
-- **Gerados e revisados (checklist 6.3 OK, aguardando aprovação do usuário):**
+- **Gerados e aprovados (conferidos pelo Claude em 16/12):**
   - `assets/02_personagens/produtores/produtor_01.png` (`1024x1024`)
   - `assets/02_personagens/produtores/produtor_02.png` (`1024x1024`)
 - **Próximo passo imediato ao retomar (6 imagens restantes do lote atual):**
@@ -55,7 +55,7 @@ Estávamos gerando os **8 produtores** (`assets/02_personagens/produtores/`) usa
 
 ## Resumo geral por seção (`INSTRUCOES_GEMINI.md`)
 
-Total no disco: **3/3 de teste** + **20/115 imagens finais** (sendo 18 aprovadas por Carlos + `produtor_01` e `produtor_02` aguardando conferência).
+Total no disco: **3/3 de teste** + **20/115 imagens finais** (todas aprovadas, incluindo `produtor_01` e `produtor_02`).
 
 | Seção | Pasta | Prontas | Total | Observação |
 |---|---|---:|---:|---|
@@ -64,7 +64,7 @@ Total no disco: **3/3 de teste** + **20/115 imagens finais** (sendo 18 aprovadas
 | Seção 2: Coordenadores | `assets/02_personagens/coordenadores/` | 0 | 6 | Faltam `coordenador_01` a `06` |
 | Seção 2: Supervisores | `assets/02_personagens/supervisores/` | 4 | 4 | Todos aprovados (`marta`, `02`, `03`, `04`) |
 | Seção 2: Técnicos | `assets/02_personagens/tecnicos/` | 1 | 12 | `tecnico_junior` aprovado; `tecnico_valdir` ainda só em `00_teste/teste_valdir.png` (falta copiar para `tecnicos/` quando fizer o lote) |
-| Seção 2: Produtores | `assets/02_personagens/produtores/` | 2 | 8 | `produtor_01` e `produtor_02` gerados/revisados; faltam `03` a `08` |
+| Seção 2: Produtores | `assets/02_personagens/produtores/` | 2 | 8 | `produtor_01` e `produtor_02` aprovados; faltam `03` a `08` |
 | Seção 3: Veículos | `assets/03_veiculos/` | 0 | 4 | Faltam todos |
 | Seção 4: Fotos relatório | `assets/04_fotos_relatorio/` | 4 | 10 | 4 aprovadas (`produtor_ok`, `recomendacao_ok`, `cachorro`, `selfie`); faltam 6 |
 | Seção 5: Cartas | `assets/05_cartas/` | 0 | 12 | Faltam todas |
