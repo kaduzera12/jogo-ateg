@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ATeG Tycoon - protótipo</title>
+<style>
+  :root{--verde:#2E7D32;--claro:#8BC34A;--terra:#B5522B;--ipe:#F6C445;--creme:#FFF4DC;--tinta:#3B2F2F}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--tinta);background:#241d1d;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #jogo{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--creme);overflow:hidden;container-type:size;font-size:min(1.25vw,2.22vh)}
+  .tela{position:absolute;inset:0}
+  .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vazio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;background:repeating-linear-gradient(45deg,#e9ddbb 0 18px,#e2d4ab 18px 36px);color:#7a684a;text-align:center;font-size:.8em;border-radius:.6em;overflow:hidden}
+  .vazio b{font-size:2.6em;font-weight:normal}
+  .fundo.vazio{border-radius:0;justify-content:flex-start;padding-top:2%}
+  .centro{display:flex;align-items:center;justify-content:center}
+  .caixa{position:relative;background:var(--creme);border:.2em solid var(--tinta);border-radius:1em;box-shadow:0 .4em 0 #3b2f2f55;padding:1.2em}
+  button{font:inherit;cursor:pointer;color:var(--tinta);background:#fff;border:.15em solid var(--tinta);border-radius:.7em;padding:.55em 1em;box-shadow:0 .2em 0 var(--tinta);transition:transform .08s}
+  button:hover{background:var(--ipe);transform:translateY(-.08em)}
+  button.prim{background:var(--verde);color:#fff}
+  button.prim:hover{background:#3d9641}
+  button small{display:block;opacity:.75;font-size:.8em;margin-top:.15em}
+  h1{font-size:4em;color:#fff;text-shadow:0 .06em 0 var(--tinta),0 0 .4em #0008;text-align:center}
+  h2{font-size:1.45em;margin-bottom:.5em}
+  input{font:inherit;width:100%;padding:.55em;border:.15em solid var(--tinta);border-radius:.6em;background:#fff;margin:.3em 0 .9em}
+  .retrato{width:100%;height:100%;object-fit:contain;filter:url(#semRosa)}
+  .icone{width:1.7em;height:1.7em;object-fit:contain;filter:url(#semRosa);vertical-align:middle}
+  .emoji{font-size:1.35em}
+  #topo{position:absolute;left:1%;top:1.5%;display:flex;gap:.6em;z-index:2}
+  .rec{background:var(--creme);border:.15em solid var(--tinta);border-radius:2em;padding:.25em .9em;display:flex;align-items:center;gap:.45em;font-weight:bold;min-height:2.3em}
+  #lado{position:absolute;right:1%;top:1.5%;bottom:1.5%;width:19%;display:flex;flex-direction:column;gap:.6em}
+  #lado .caixa{padding:.8em}
+  .tec{display:flex;gap:.5em;align-items:center;margin-top:.5em;font-size:.85em}
+  .tec .f{width:3.4em;height:3.4em;flex:none;border-radius:50%;background:#fff;border:.12em solid var(--tinta);overflow:hidden}
+  .tec .f .vazio{width:100%;height:100%;border-radius:50%}
+  .veu{position:absolute;inset:0;background:#241d1daa;display:flex;align-items:center;justify-content:center;z-index:5}
+  .carta{width:64%;max-height:94%;overflow-y:auto}
+  .arte{width:100%;height:11.5em;object-fit:cover;border-radius:.6em;border:.15em solid var(--tinta);margin-bottom:.8em}
+  .fotos{display:flex;gap:.8em;margin:.8em 0}
+  .fotos>*{width:14em;height:10.5em;object-fit:cover;border-radius:.6em;border:.15em solid var(--tinta)}
+  .semfoto{display:flex;align-items:center;justify-content:center;background:#e6e0d0;color:#8a7d68;font-style:italic}
+  table{border-collapse:collapse;width:100%;margin:.7em 0;font-size:.92em;background:#fff}
+  th,td{border:.1em solid #3b2f2f66;padding:.4em;text-align:left}
+  th{background:#efe4c2}
+  .ops{display:flex;gap:.7em;margin-top:1em}
+  .ops button{flex:1}
+  .fala{display:flex;gap:1em;align-items:center}
+  .fala .f{width:12em;height:12em;flex:none}
+  .fala .f .vazio{width:100%;height:100%}
+  .ef{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.8em}
+  .ef span{padding:.25em .7em;border-radius:2em;font-weight:bold;color:#fff}
+  .bom{background:var(--verde)} .mau{background:var(--terra)}
+  .legenda{position:absolute;left:12%;right:12%;bottom:5%;text-align:center;font-size:1.25em}
+  .legenda .ops{justify-content:center}.legenda .ops button{flex:0 0 auto}
+  .avs{display:flex;gap:.7em;margin:.4em 0 1em}
+  .av{width:8em;height:8em;border-radius:.8em;border:.2em solid transparent;background:#fff;cursor:pointer;overflow:hidden}
+  .av.sel{border-color:var(--verde);background:var(--ipe)}
+  .av .vazio{width:100%;height:100%}
+  ul{padding-left:1.2em;line-height:1.6}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="semRosa" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" result="m" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2 4 -2 0 2.6"/>
+    <feComposite in="m" in2="SourceGraphic" operator="in"/>
+  </filter>
+</svg>
+<div id="jogo"></div>
+
+<script>
+const A='assets/';
+const IMG={
+  capa:[A+'10_entrada/tela_inicial.png'],
+  h1:[A+'10_entrada/historia_1.png'], h2:[A+'10_entrada/historia_2.png'],
+  h3:[A+'10_entrada/historia_3.png'], h4:[A+'10_entrada/historia_4.png'],
+  sede1:[A+'01_sedes/sede_1.png'], sede2:[A+'01_sedes/sede_2.png'],
+  marta:[A+'02_personagens/supervisores/supervisor_marta.png'],
+  valdir:[A+'02_personagens/tecnicos/tecnico_valdir.png',A+'00_teste/teste_valdir.png'],
+  junior:[A+'02_personagens/tecnicos/tecnico_junior.png'],
+  av1:[A+'02_personagens/coordenadores/coordenador_01.png'],
+  av2:[A+'02_personagens/coordenadores/coordenador_02.png'],
+  fOk:[A+'04_fotos_relatorio/foto_produtor_ok.png'],
+  fRec:[A+'04_fotos_relatorio/foto_recomendacao_ok.png'],
+  fCao:[A+'04_fotos_relatorio/foto_cachorro.png',A+'00_teste/teste_carta.png'],
+  fSelfie:[A+'04_fotos_relatorio/foto_selfie.png'],
+  cRel:[A+'05_cartas/carta_relatorio.png'],
+  cCont:[A+'05_cartas/carta_contratacao.png'],
+  cClima:[A+'05_cartas/carta_clima.png'],
+  iverba:[A+'06_icones/icone_verba.png'], iprod:[A+'06_icones/icone_produtores.png'],
+  iqual:[A+'06_icones/icone_qualidade.png'], imoral:[A+'06_icones/icone_moral.png']
+};
+const EMO={capa:'🌅',h1:'🏚️',h2:'🔑',h3:'🚗',h4:'🏢',marta:'👩‍🏫',valdir:'👨‍🌾',junior:'🧑‍🎓',av1:'🧑‍💼',av2:'👩‍💼',
+  fOk:'🤝',fRec:'👉🐄',fCao:'🐕',fSelfie:'🤳',cRel:'📑',cCont:'📄',cClima:'🌧️🛻',iverba:'💰',iprod:'👒',iqual:'✅',imoral:'😊',sede1:'🏠',sede2:'🏢'};
+
+function img(k,cls){
+  const e=document.createElement('img');
+  let i=0; e.className=cls||''; e.alt='';
+  e.onerror=()=>{
+    if(++i<IMG[k].length){e.src=IMG[k][i];return}
+    let s;
+    if(cls==='icone'){s=document.createElement('span');s.className='emoji';s.textContent=EMO[k]}
+    else{s=document.createElement('div');s.className='vazio '+(cls==='retrato'?'':cls||'');
+         const d={fOk:'Foto: técnico e produtor juntos, em frente ao curral',fRec:'Foto: técnico apontando o cocho que mandou arrumar',fCao:'Foto: só um cachorro caramelo',fSelfie:'Foto: selfie do técnico, sozinho, dentro do carro'}[k];
+         s.innerHTML='<b>'+EMO[k]+'</b><span style="padding:0 .6em">'+(d||IMG[k][0].split('/').pop())+'</span>'}
+    e.replaceWith(s);
+  };
+  e.src=IMG[k][0]; return e;
+}
+const $j=document.getElementById('jogo');
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e}
+function botao(txt,fn,cls){const b=el('button',cls,txt);b.onclick=fn;return b}
+const fmt=n=>n.toLocaleString('pt-BR');
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+let S, fila, pos;
+function novoEstado(nome,regional,av){
+  return {nome,regional,av,mes:1,verba:8000,prod:60,qual:70,moral:70,
+    tecs:['valdir','junior'],novos:0,bombas:[],caderno:[],acertos:0,erros:0,noticias:[]};
+}
+const ROT={verba:'verba',prod:'produtores',qual:'qualidade',moral:'moral'};
+function aplicar(ef){
+  for(const k in ef){
+    S[k]+=ef[k];
+    if(k==='qual'||k==='moral') S[k]=Math.max(0,Math.min(100,S[k]));
+    if(k==='prod') S[k]=Math.max(0,S[k]);
+  }
+}
+function chips(ef){
+  return '<div class="ef">'+Object.entries(ef||{}).map(([k,v])=>
+    `<span class="${v>0?'bom':'mau'}">${v>0?'+':''}${fmt(v)}${k==='qual'||k==='moral'?'%':''} ${ROT[k]}</span>`).join('')+'</div>';
+}
+
+/* ---------- conteúdo ---------- */
+const aula=(mes,titulo,texto)=>({mes,aula:true,titulo,texto});
+function relatorio(mes,o){
+  // o.problema = null (relatório bom) ou texto explicando o erro
+  const ruim=!!o.problema;
+  return {mes,titulo:o.titulo,tec:o.tec,html:o.html,fotos:o.fotos,ops:[
+    {t:'✅ Aprovar',s:'recebe o pagamento agora',r:()=> ruim
+      ? {ef:{verba:1500},bomba:o.treino?null:{mes:S.mes+2,ef:{verba:-4500,qual:-15},msg:`<b>Auditoria.</b> Lembra do relatório “${o.titulo}”, que você aprovou no mês ${S.mes}? ${o.problema}`},
+         msg:o.treino?`<b>Marta:</b> “Essa eu deixo passar, chefe, porque você tá começando. ${o.problema}”`:'Aprovado. O dinheiro entrou.', certo:o.treino?false:null}
+      : {ef:{verba:1500,qual:3},msg:'Aprovado. Estava tudo certo.',certo:true}},
+    {t:'↩️ Devolver',s:'sem pagamento este mês',r:()=> ruim
+      ? {ef:{qual:6},msg:`Boa. ${o.problema}`,certo:true}
+      : {ef:{moral:-12},msg:`Não tinha nada de errado. ${o.porqueOk||''} O técnico refez tudo à toa e ficou chateado.`,certo:false}},
+    {t:'🔍 Mandar investigar',s:'custa 600',r:()=> ruim
+      ? {ef:{verba:-600,qual:10},msg:`O supervisor do sindicato foi conferir. ${o.problema}`,certo:true}
+      : {ef:{verba:900,moral:-4},msg:`Foram conferir e estava tudo certo. ${o.porqueOk||''} Você recebeu, menos o custo da conferência.`,certo:null}}
+  ]};
+}
+const dilema=(mes,titulo,texto,arte,ops)=>({mes,titulo,html:texto,arte,ops:ops.map(o=>({t:o[0],s:o[1],r:o[2]}))});
+const tab=linhas=>'<table><tr><th>Produtor</th><th>Check-in</th><th>Check-out</th></tr>'+linhas.map(l=>'<tr><td>'+l.join('</td><td>')+'</td></tr>').join('')+'</table>';
+const ori=(t,g)=>'<p><b>Orientações dadas na visita:</b></p><ul>'+t.map(x=>'<li>🌱 Técnica: '+x+'</li>').join('')+g.map(x=>'<li>📊 Gerencial: '+x+'</li>').join('')+'</ul>';
+
+function baralho(){
+  const fotoRuim=Math.random()<.5
+    ? {fotos:['fOk','fOk'],problema:'As duas fotos eram a mesma, com o produtor. Faltava a foto da recomendação.'}
+    : {fotos:['fOk','fCao'],problema:'A “foto da recomendação” era um cachorro.'};
+  const hora=['08:30','09:00','09:15'][Math.floor(Math.random()*3)];
+  return [
+  aula(1,'As duas fotos','“Bom dia, chefe. Começa por uma coisa simples: <b>toda visita precisa de 2 fotos</b>. Uma do técnico com o produtor, e outra da recomendação que ele deu. É assim que a gente comprova que a visita aconteceu.<br><br>Se aprovar visita sem comprovação, pode vir auditoria <b>meses depois</b>, e aí a conta é sua.”'),
+  relatorio(1,{titulo:'Primeira visita do Júnior',tec:'Júnior',treino:true,fotos:[null,null],
+    html:'<p>Chácara São José, bovinocultura de leite.</p><p><i>“Visita realizada com sucesso!!! Esqueci de tirar as fotos.”</i></p>',problema:'Sem as 2 fotos não dá pra comprovar a visita.'}),
+  dilema(1,'O carro morreu','<p>O hatch da equipe não liga mais. O Júnior está empurrando desde as 7h.</p>','cClima',[
+    ['🔧 Retífica completa','custa 3.500',()=>({ef:{verba:-3500,moral:12},msg:'Ronca que é uma beleza. A equipe te ama.'})],
+    ['🩹 Gambiarra do mecânico','custa 800',()=>({ef:{verba:-800},bomba:Math.random()<.5?{mes:3,ef:{verba:-2500,moral:-10},msg:'<b>A gambiarra durou dois meses.</b> O hatch fundiu o motor no meio da estrada.'}:null,msg:'Ligou. O mecânico pediu para você não fazer perguntas.'})],
+    ['🚶 Eles se viram','de graça',()=>({ef:{moral:-18},msg:'O Valdir está indo de moto. O Júnior está indo de carona com o leiteiro.'})]]),
+
+  relatorio(2,Object.assign({titulo:'Sítio Boa Esperança',tec:'Valdir',
+    html:'<p><i>“Excelente visita, chefe. Tudo dentro dos conformes. Pode aprovar tranquilo.”</i></p>'},fotoRuim)),
+  relatorio(2,{titulo:'Fazenda Primavera',tec:'Júnior',fotos:['fOk','fRec'],problema:null,porqueOk:'As duas fotos estavam lá: uma com o produtor e uma da recomendação.',
+    html:'<p><i>“Dessa vez eu lembrei das fotos.”</i></p>'}),
+  dilema(2,'O Júnior quer estudar','<p><i>“Chefe, abriu um curso de gestão da atividade leiteira. Eu queria muito fazer. Eu não sei o que é metade das coisas que o produtor me pergunta.”</i></p>','cCont',[
+    ['🎓 Pagar o curso','custa 2.000',()=>({ef:{verba:-2000,qual:12,moral:8},msg:'Ele voltou sabendo. Os produtores notaram.'})],
+    ['👴 Manda colar no Valdir','de graça',()=>({ef:{qual:-10},msg:'Ele aprendeu muitas coisas com o Valdir. Nenhuma delas boa.'})],
+    ['📅 Ano que vem','de graça',()=>({ef:{moral:-12},msg:'Ele disse que tudo bem. Não parecia tudo bem.'})]]),
+
+  aula(3,'Check-in e check-out','“Próxima, chefe. O técnico faz <b>check-in quando chega</b> na propriedade e <b>check-out quando sai</b>. Uma visita mensal dura em média <b>4 horas</b>.<br><br>Então olha os horários. Visita muito curta é estranha. E <b>ninguém está em duas propriedades ao mesmo tempo</b>.”'),
+  relatorio(3,{titulo:'Visita relâmpago',tec:'Júnior',treino:true,fotos:['fOk','fRec'],
+    html:tab([['Sítio Três Irmãos','08:00','08:12']]),problema:'Foram 12 minutos de visita. Uma visita mensal dura cerca de 4 horas.'}),
+  dilema(3,'Chegou um edital','<p>O sindicato tem <b>30 produtores</b> esperando atendimento. Cada técnico atende até 30, e os seus dois já estão lotados.</p>','cCont',[
+    ['🧑‍🌾 Contratar e pegar','custa 4.000, +1 técnico',()=>{S.novos++;return{ef:{verba:-4000,prod:30},msg:'Técnico novo contratado, turma nova atendida. Daqui pra frente isso rende todo mês.'}}],
+    ['📦 Pegar e dividir entre os dois','45 produtores pra cada',()=>({ef:{prod:30,qual:-18,moral:-20},bomba:{mes:5,ef:{prod:-20,qual:-8},msg:'<b>Lembra dos 45 produtores por técnico?</b> Ninguém dava conta. 20 desistiram da ATeG.'},msg:'Você cresceu sem contratar ninguém. Os dois estão te olhando diferente.'})],
+    ['✋ Deixar passar','nada muda',()=>({ef:{},msg:'A regional vizinha pegou.'})]]),
+
+  aula(4,'Visita remota','“Essa é pra você não sair devolvendo tudo, chefe. Existe <b>visita remota</b>: por telefone ou vídeo, permitida quando tem <b>chuva forte, estrada interditada ou calamidade</b>.<br><br>Ela é válida, é paga e <b>não tem foto no local</b>. Nem tudo que parece estranho está errado.”'),
+  relatorio(4,{titulo:'Sem foto nenhuma',tec:'Júnior',fotos:null,problema:null,porqueOk:'Era visita remota com estrada interditada, que é permitida.',
+    html:'<p><b>Tipo:</b> visita remota, por vídeo.</p><p><b>Justificativa:</b> ponte do córrego levada pela chuva. Aviso da prefeitura em anexo.</p>'}),
+  relatorio(4,{titulo:'O dia produtivo do Valdir',tec:'Valdir',fotos:['fOk','fRec'],problema:'O Valdir estava em três propriedades ao mesmo tempo, às '+hora+'.',
+    html:'<p><i>“Dia puxado mas rendeu.”</i></p>'+tab([['Sítio Boa Vista','07:40','11:45'],['Chácara Santa Rita','08:10','12:20'],['Fazenda Aurora',hora,'13:05']])}),
+  dilema(4,'Ligaram pro Valdir','<p><i>“Chefe, não queria falar nada, mas a regional do lado me ofereceu um dinheiro a mais. E me ofereceram ar-condicionado.”</i></p><p>Se ele sair, são 30 produtores sem técnico.</p>',null,[
+    ['💸 Cobrir a proposta','custa 2.500',()=>({ef:{verba:-2500,moral:10},msg:'Ele fica. Você suspeita que nunca houve proposta.'})],
+    ['🌴 Oferecer sexta à tarde livre','de graça',()=>({ef:{moral:6,qual:-10},msg:'Ele fica. E passou a considerar que a sexta à tarde começa na quinta.'})],
+    ['🚪 “Vai com Deus”','risco',()=>Math.random()<.5
+      ?{ef:{moral:4},msg:'Ele pensou bem e ficou. Era blefe.'}
+      :(S.tecs=S.tecs.filter(t=>t!=='valdir'),S.novos++,{ef:{verba:-4000,prod:-15,moral:-10},msg:'Ele foi mesmo. Você contratou alguém às pressas, e 15 produtores desistiram no meio do caminho.'})]]),
+
+  aula(5,'As orientações','“Visita não é passeio, chefe. Em <b>toda visita</b> o técnico tem que deixar no mínimo <b>2 orientações técnicas</b> (sobre a produção) <b>e 1 gerencial</b> (sobre gestão: custo, registro, venda).<br><br>O pessoal adora esquecer a gerencial. E o G de ATeG é de Gerencial.”'),
+  relatorio(5,{titulo:'Sítio Recanto',tec:'Júnior',treino:true,fotos:['fOk','fRec'],
+    html:ori(['ajustar a dieta das vacas em lactação'],['anotar o gasto com ração']),problema:'Só tem 1 orientação técnica. O mínimo são 2 técnicas e 1 gerencial.'}),
+  dilema(5,'Meta do mês','<p>Fim do mês, visitas atrasadas, e a coordenação quer número.</p>',null,[
+    ['⏱️ Pagar hora extra','custa 2.200',()=>({ef:{verba:-2200,qual:6},msg:'Fecharam tudo, e fecharam bem.'})],
+    ['📆 Trabalhar no sábado, sem extra','de graça',()=>({ef:{moral:-22},msg:'Fecharam tudo. O grupo do WhatsApp está em silêncio absoluto.'})],
+    ['📞 “Faz por telefone e marca remota”','de graça, sem chuva nenhuma',()=>({ef:{verba:1500},bomba:{mes:6,ef:{verba:-6000,qual:-25},msg:'<b>Auditoria.</b> Visita remota só vale com justificativa, como chuva ou estrada interditada. Fez sol o mês inteiro.'},msg:'Número batido. Ninguém perguntou nada.'})]]),
+
+  relatorio(6,{titulo:'O relatório impecável',tec:S.tecs.includes('valdir')?'Valdir':'Júnior',fotos:['fOk','fRec'],problema:'Eram 3 orientações técnicas e nenhuma gerencial.',
+    html:tab([['Estância Ipê','07:55','12:05']])+ori(['piquetear o pasto','vermifugar os bezerros','limpar o bebedouro'],[])}),
+  relatorio(6,{titulo:'Parece bom demais',tec:'Júnior',fotos:['fOk','fRec'],problema:null,porqueOk:'Fotos, horários e orientações estavam todos certos.',
+    html:tab([['Chácara Boa Sorte','13:02','17:10']])+ori(['cercar a nascente','separar as vacas secas'],['montar o fluxo de caixa do mês'])}),
+  relatorio(6,{titulo:'Última visita do semestre',tec:'Júnior',fotos:['fSelfie','fRec'],problema:'A primeira foto era uma selfie do técnico sozinho no carro. Faltava a foto com o produtor.',
+    html:tab([['Fazenda São Bento','07:30','11:40']])+ori(['dividir os lotes','trocar o sal mineral'],['calcular o custo do litro'])})
+  ];
+}
+
+/* ---------- telas ---------- */
+function limpar(){$j.innerHTML=''}
+function capa(){
+  limpar(); $j.append(img('capa','fundo'));
+  const t=el('div','tela centro');t.style.flexDirection='column';t.style.gap='2em';
+  t.append(el('h1','','ATeG Tycoon'),botao('▶ Jogar',criar,'prim'));
+  t.lastChild.style.fontSize='1.6em'; $j.append(t);
+}
+function criar(){
+  limpar(); $j.append(img('sede1','fundo'));
+  const v=el('div','veu'),c=el('div','caixa');c.style.width='42%';
+  c.innerHTML='<h2>Quem é você?</h2>';
+  let av='av1'; const avs=el('div','avs');
+  ['av1','av2'].forEach(k=>{const d=el('div','av'+(k===av?' sel':''));d.append(img(k,'retrato'));
+    d.onclick=()=>{av=k;[...avs.children].forEach(x=>x.classList.toggle('sel',x===d))};avs.append(d)});
+  c.append(avs);
+  c.append(el('label','','Seu nome'));const n=el('input');n.maxLength=20;n.placeholder='Carlos';c.append(n);
+  c.append(el('label','','Nome da sua regional'));const r=el('input');r.maxLength=30;r.placeholder='Regional do Carlão';c.append(r);
+  c.append(botao('Começar',()=>{S=novoEstado(n.value.trim()||'Carlos',r.value.trim()||'Regional do Carlão',av);historia(0)},'prim'));
+  v.append(c);$j.append(v);
+}
+const HIST=[['h1','Parabéns. Você foi nomeado coordenador de ATeG. Essa é a sua sede.'],
+  ['h2','“Oi, chefe. Eu sou a Marta. Aqui tá a chave. Aqui tão os problemas.”'],
+  ['h3','“Essa é a sua equipe: o Valdir e o Júnior. O Valdir é... experiente.”'],
+  ['h4','“Tá vendo aquele prédio espelhado? É da regional concorrente. Eles também começaram numa salinha.”']];
+function historia(i){
+  if(i>=HIST.length) return comecar();
+  limpar(); $j.append(img(HIST[i][0],'fundo'));
+  const c=el('div','caixa legenda','<p>'+HIST[i][1]+'</p>'),o=el('div','ops');
+  o.append(botao('Pular história',comecar),botao('Continuar ▶',()=>historia(i+1),'prim'));
+  c.append(o);$j.append(c);
+}
+function comecar(){fila=baralho();pos=0;escritorio()}
+
+function escritorio(){
+  limpar(); $j.append(img('sede1','fundo'));
+  const t=el('div');t.id='topo';
+  [['iverba',fmt(S.verba),'Verba'],['iprod',S.prod,'Produtores'],['iqual',S.qual+'%','Qualidade'],['imoral',S.moral+'%','Moral']].forEach(([k,v,n])=>{
+    const r=el('div','rec');r.title=n;r.append(img(k,'icone'),el('span','',v));t.append(r)});
+  $j.append(t);
+  const l=el('div');l.id='lado';
+  const info=el('div','caixa',`<b>${esc(S.regional)}</b><br><small>Coord. ${esc(S.nome)}</small><h2 style="margin:.5em 0 0">Mês ${S.mes} de 6</h2>`);
+  const eq=el('div','caixa','<b>Equipe</b>');
+  [...S.tecs,...Array(S.novos).fill(null)].forEach(k=>{
+    const d=el('div','tec'),f=el('div','f');
+    if(k) f.append(img(k,'retrato')); else f.append(el('div','vazio','<b>🧢</b>'));
+    d.append(f,el('span','',k==='valdir'?'Valdir':k==='junior'?'Júnior':'Técnico novo'));eq.append(d)});
+  const resta=fila.slice(pos).filter(c=>c.mes===S.mes).length;
+  const go=botao(resta?`🔴 Ver a mesa<small>${resta} pendente${resta>1?'s':''}</small>`:'📅 Fechar o mês',resta?mostrarCarta:fecharMes,'prim');
+  l.append(info,go,eq,botao('📗 Caderno',caderno));
+  l.append(el('div','caixa',`<small><b>Meta até o fim do mês 6</b><br>Pra contratar seu 1º supervisor:<br>💰 15.000 de verba<br>✅ 70% de qualidade<br>😊 40% de moral</small>`));
+  $j.append(l);
+}
+function modal(cls){const v=el('div','veu'),c=el('div','caixa '+(cls||'carta'));v.append(c);$j.append(v);return c}
+function caderno(){
+  const c=modal();c.innerHTML='<h2>📗 Caderno do coordenador</h2>'+(S.caderno.length
+    ? S.caderno.map(a=>`<p style="margin:.8em 0"><b>${a.titulo}</b><br>${a.texto}</p>`).join('')
+    : '<p>Ainda está em branco. A Marta vai te ensinando.</p>');
+  c.append(botao('Fechar',escritorio));
+}
+function mostrarCarta(){
+  const k=fila[pos]; escritorio();
+  const c=modal();
+  if(k.aula){
+    const f=el('div','fala'),p=el('div','f');p.append(img('marta','retrato'));
+    f.append(p,el('div','',`<h2>📘 Marta: ${k.titulo}</h2><p>${k.texto}</p>`));c.append(f);
+    const o=el('div','ops');o.append(botao('Entendi, anota no caderno',()=>{S.caderno.push(k);pos++;escritorio()},'prim'));c.append(o);return;
+  }
+  if(k.arte) c.append(img(k.arte,'arte'));
+  c.append(el('h2','',k.titulo+(k.tec?` <small>· relatório de ${k.tec}</small>`:'')),el('div','',k.html));
+  if(k.fotos){
+    const f=el('div','fotos');
+    k.fotos.forEach(x=>f.append(x?img(x):el('div','semfoto','sem foto')));c.append(f);
+  }
+  const o=el('div','ops');
+  k.ops.forEach(op=>o.append(botao(`${op.t}<small>${op.s}</small>`,()=>{
+    const res=op.r(); aplicar(res.ef);
+    if(res.bomba) S.bombas.push(res.bomba);
+    if(res.certo===true) S.acertos++; if(res.certo===false) S.erros++;
+    pos++; resultado(res);
+  })));
+  const cad=botao('📗',()=>{alertaCaderno(c)});cad.style.flex='0';cad.title='Consultar o caderno';o.append(cad);
+  c.append(o);
+}
+function alertaCaderno(c){
+  let d=c.querySelector('.consulta'); if(d){d.remove();return}
+  d=el('div','consulta',S.caderno.map(a=>`<p style="margin-top:.8em"><b>${a.titulo}</b><br>${a.texto}</p>`).join(''));
+  c.append(d);d.scrollIntoView();
+}
+function resultado(res){
+  escritorio(); const c=modal(); c.style.width='48%';
+  c.innerHTML=`<p>${res.msg}</p>${chips(res.ef)}`;
+  const o=el('div','ops');o.append(botao('Continuar',()=>{
+    if(fila[pos]&&fila[pos].mes===S.mes) mostrarCarta(); else escritorio()},'prim'));c.append(o);
+}
+function fecharMes(){
+  const atendidos=Math.min(S.prod,(S.tecs.length+S.novos)*45);
+  const receita=atendidos*120, folha=(S.tecs.length+S.novos)*2500;
+  aplicar({verba:receita-folha});
+  let h=`<h2>Fim do mês ${S.mes}</h2><p>Atendimento de ${atendidos} produtores: <b>+${fmt(receita)}</b><br>Salários: <b>-${fmt(folha)}</b></p>`;
+  if(S.moral<30){aplicar({prod:-20,qual:-10});h+='<p style="margin-top:.8em"><b>A equipe está no limite.</b> As visitas começaram a falhar e 20 produtores desistiram.</p>'+chips({prod:-20,qual:-10})}
+  S.mes++;
+  const fim=S.mes>6;
+  const agora=S.bombas.filter(b=>fim||b.mes<=S.mes);
+  S.bombas=S.bombas.filter(b=>!agora.includes(b));
+  if(fim&&agora.length) h+='<p style="margin-top:.8em">Fim do semestre: a auditoria abriu tudo que estava pendente.</p>';
+  agora.forEach(b=>{aplicar(b.ef);h+=`<p style="margin-top:.9em">💥 ${b.msg}</p>`+chips(b.ef)});
+  escritorio_seguro();
+  const c=modal();c.innerHTML=h;
+  const o=el('div','ops');o.append(botao(fim?'Ver o resultado':'Começar o mês '+S.mes,fim?final:escritorio,'prim'));c.append(o);
+}
+function escritorio_seguro(){const m=S.mes;S.mes=Math.min(m,6);escritorio();S.mes=m}
+function final(){
+  const req=[['15.000 de verba',S.verba>=15000,fmt(S.verba)],['70% de qualidade',S.qual>=70,S.qual+'%'],['40% de moral',S.moral>=40,S.moral+'%']];
+  const ok=req.every(r=>r[1]);
+  limpar(); $j.append(img(ok?'sede2':'sede1','fundo'));
+  const c=modal(); c.style.width='50%';
+  c.innerHTML=`<h2>${ok?'🎉 Você contratou seu primeiro supervisor!':'😬 Ainda não foi dessa vez'}</h2>
+    <p>${ok?`A ${esc(S.regional)} saiu da salinha. Bem-vindo à sua sala própria.`:'A Marta disse que já viu coordenador começar pior. Ela não deu exemplos.'}</p>
+    <ul style="margin-top:.8em">${req.map(r=>`<li>${r[1]?'✅':'❌'} ${r[0]} (você: <b>${r[2]}</b>)</li>`).join('')}</ul>
+    <p style="margin-top:.8em">${S.prod} produtores · ${S.acertos} decisões certeiras · ${S.erros} erros na hora</p>`;
+  const o=el('div','ops');
+  o.append(botao('🔁 Jogar de novo',()=>{S=novoEstado(S.nome,S.regional,S.av);comecar()},'prim'));
+  if(ok){const b=botao('👀 Ver a sala nova',()=>{c.parentElement.style.display='none';
+    const s=botao('Voltar',()=>{c.parentElement.style.display='';s.remove()});s.style.cssText='position:absolute;right:2%;bottom:3%;z-index:6';$j.append(s)});o.append(b)}
+  c.append(o);
+}
+capa();
+</script>
+</body>
+</html>
