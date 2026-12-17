@@ -1,11 +1,13 @@
 # ATeG Tycoon: onde paramos
 
-Salvo em 16/12/2026, quando o Gemini bateu no limite de uso.
+Salvo em 16/12/2026, quando o Gemini bateu no limite de uso. Atualizado em 16/12 à noite: projeto no GitHub (https://github.com/kaduzera12/jogo-ateg), com `README.md` e `docs/DESIGN.md`; `produtor_01` e `produtor_02` conferidos e aprovados.
 
 ## Para retomar
 
-1. **Imagens:** mandar pro Gemini:
-   > Leia o INICIO_COMPLETO_GEMINI.md na pasta jogo-ateg. Retome pelo Lote 0, pulando o que já existe na pasta. Pare quando terminar o lote.
+1. **Imagens:** o Gemini lê o **`INICIO_COMPLETO_GEMINI.md`** (a fila) junto com o **`INSTRUCOES_GEMINI.md`** (estilo, regras e descrição de cada imagem). Mandar:
+   > A pasta do projeto neste computador é `CAMINHO_DESTE_PC\jogo-ateg`. Nos arquivos .md, onde aparecer `C:\Users\carlos.reis\Documents\CARLOS EDUARDO\jogo-ateg`, use esse caminho no lugar. Leia o INSTRUCOES_GEMINI.md e o INICIO_COMPLETO_GEMINI.md. Retome pelo Lote 0, pulando o que já existe na pasta. Pare quando terminar o lote.
+
+   Ignorar o `PRIORIDADE_GEMINI.md` (fila antiga).
 2. **Revisão:** juntar 2 ou 3 lotes e pedir pro Claude analisar de uma vez. O Lote 3 (fotos de fraude) vale olhar assim que sair.
 3. **Jogar:** dois cliques em `jogo\JOGAR.bat`.
 

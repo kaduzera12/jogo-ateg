@@ -68,16 +68,29 @@ Mexer nas regras e nos números → `jogo/regras.py`. Mexer na tela → `jogo/we
 Os `.md` do Gemini têm o caminho do PC do trabalho (`C:\Users\carlos.reis\Documents\CARLOS EDUARDO\jogo-ateg`). Em outro PC, diga ao Gemini para trocar pelo caminho local (texto pronto no `CONTINUAR_EM_CASA.md`).
 
 ### Colaboração (GitHub)
-A branch `main` é protegida: mudanças entram por **Pull Request com 1 aprovação** do dono do repositório.
+Contribuições entram por **fork + Pull Request**, revisado e aprovado pelo dono do repositório. A branch `main` é protegida.
 
+**Uma vez só:**
+1. No GitHub, clique em **Fork** (canto superior direito) para criar sua cópia.
+2. Clone o seu fork e ligue ao repositório original:
+   ```
+   git clone https://github.com/SEU_USUARIO/jogo-ateg.git
+   cd jogo-ateg
+   git remote add upstream https://github.com/kaduzera12/jogo-ateg.git
+   ```
+
+**A cada mudança:**
 ```
-git pull                              # pega o que já entrou
+git checkout main
+git pull upstream main                # pega o que já entrou no original
+git push origin main                  # deixa seu fork em dia
 git checkout -b minha-mudanca         # trabalha numa branch
 # ...edita...
 git add .
 git commit -m "descreve a mudança"
-git push -u origin minha-mudanca      # depois abra o Pull Request no GitHub
+git push -u origin minha-mudanca      # vai pro SEU fork
 ```
+Depois, no GitHub, clique em **Compare & pull request** para mandar ao repositório original. Se o dono pedir alterações, faça na mesma branch e dê `git push` de novo: o PR atualiza sozinho.
 
 Como quase tudo está em `regras.py` e `index.html`, avise antes de uma mudança grande nesses dois para evitar conflito.
 
