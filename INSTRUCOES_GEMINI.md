@@ -388,8 +388,8 @@ Tipo **recorte**, 512x512, isométrico. O jogador compra e coloca no escritório
 | Arquivo | Tipo | Tamanho | Descrição |
 |---|---|---|---|
 | `tela_inicial.png` | cena | 1920x1080 | Capa do jogo: estrada de terra ao amanhecer, ipê amarelo, caminhonete indo em direção às fazendas. Centro superior mais limpo (ali entra o título, por código) |
-| `historia_1.png` | cena | 1920x1080 | O coordenador recém-chegado, de costas, diante da porta caindo aos pedaços de uma salinha no sindicato rural |
-| `historia_2.png` | cena | 1920x1080 | Marta (mesma personagem de `supervisor_marta.png`) entregando uma chave, ao lado de uma pilha enorme de pastas apoiada na mesa, vista por cima do ombro do coordenador |
+| `historia_1.png` | cena | 1920x1080 | Visão em primeira pessoa (o jogador recém-chegado) diante da porta caindo aos pedaços de uma salinha no sindicato rural, com a maleta no chão em primeiro plano. **Nenhuma pessoa aparece**: o jogador escolhe o avatar, então o coordenador nunca é desenhado |
+| `historia_2.png` | cena | 1920x1080 | Marta (mesma personagem de `supervisor_marta.png`) entregando uma chave com uma mão, em direção à câmera, ao lado de uma pilha enorme de pastas apoiada na mesa. Visão em primeira pessoa: **o coordenador nunca aparece** (nem costas, nem mãos), porque o jogador escolhe o avatar |
 | `historia_3.png` | cena | 1920x1080 | Dois técnicos, Valdir e Júnior, posando ao lado de um hatch velho com escada no teto. Essa é a equipe inteira |
 | `historia_4.png` | cena | 1920x1080 | Vista de uma janela: ao longe, do outro lado da cidade, o prédio espelhado e imponente de uma regional concorrente |
 | `lobby_cidade.png` | cena | 1920x1080 | Cidadezinha do interior em isométrico, praça central com ruas e **vários lotes vazios bem definidos** em volta. As sedes dos jogadores serão colocadas nesses lotes por código |

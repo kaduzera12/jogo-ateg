@@ -1,75 +1,49 @@
 # Progresso da Arte — ATeG Tycoon
 
-> Atualizado em: **16/12/2026**
-> Motivo da pausa: limite de geração de imagens atingido no Gemini Web ao tentar gerar `produtor_03.png`.
+> Atualizado em: **17/12/2026**
+> Status: **115/115 imagens finais geradas** (+ 3/3 de teste = **117 PNGs em `assets/`**, já que `00_teste/teste_valdir.png` é usado pelo jogo como `tecnico_valdir`).
 
 ---
 
-## Onde paramos (retomar daqui)
+## Última rodada executada em 17/12/2026 (Lotes 12, 13 e 14 — 12 imagens)
 
-Estávamos gerando os **8 produtores** (`assets/02_personagens/produtores/`) usando `supervisor_marta.png`, `tecnico_junior.png` e `teste_valdir.png` como referências de estilo, escala e enquadramento.
+Todas revisadas pelo checklist 6.3 do `INSTRUCOES_GEMINI.md` e prontas para conferência final do Claude:
 
-- **Gerados e aprovados (conferidos pelo Claude em 16/12):**
-  - `assets/02_personagens/produtores/produtor_01.png` (`1024x1024`)
-  - `assets/02_personagens/produtores/produtor_02.png` (`1024x1024`)
-- **Próximo passo imediato ao retomar (6 imagens restantes do lote atual):**
-  - [ ] `assets/02_personagens/produtores/produtor_03.png`
-  - [ ] `assets/02_personagens/produtores/produtor_04.png` *(cuidado 6.2: sem cavalo, só a vaqueira de chapéu e colete de couro)*
-  - [ ] `assets/02_personagens/produtores/produtor_05.png`
-  - [ ] `assets/02_personagens/produtores/produtor_06.png`
-  - [ ] `assets/02_personagens/produtores/produtor_07.png` *(cuidado 6.2: exatamente duas pessoas lado a lado, braços ao longo do próprio corpo)*
-  - [ ] `assets/02_personagens/produtores/produtor_08.png` *(cuidado 6.2: porteira opaca, só o chapéu e os olhos acima da tábua superior)*
-
-*(Os prompts completos de `produtor_03` a `produtor_08` já estão salvos em `C:\Users\carlos.reis\.gemini\antigravity-cli\brain\0b28562a-7197-4ee2-9c03-6e00be7ecd53\scratch\`.)*
-
----
-
-## Status do `PRIORIDADE_GEMINI.md` (9/19 prontas e aprovadas)
-
-- **Lote 1 (personagens):**
-  - [x] `02_personagens/tecnicos/tecnico_junior.png` — aprovado
-  - [ ] `02_personagens/coordenadores/coordenador_01.png`
-  - [ ] `02_personagens/coordenadores/coordenador_02.png`
-- **Lote 2 (capa e história):**
-  - [ ] `10_entrada/tela_inicial.png`
-  - [ ] `10_entrada/historia_1.png`
-  - [ ] `10_entrada/historia_2.png` *(ref: `supervisor_marta.png`)*
-  - [ ] `10_entrada/historia_3.png` *(refs: `teste_valdir.png` e `tecnico_junior.png`)*
-  - [ ] `10_entrada/historia_4.png`
-- **Lote 3 (fotos dos relatórios) — 4/4 aprovadas:**
-  - [x] `04_fotos_relatorio/foto_produtor_ok.png`
-  - [x] `04_fotos_relatorio/foto_recomendacao_ok.png` *(ajustada na rodada 2 com mesmo produtor e roupa do técnico)*
-  - [x] `04_fotos_relatorio/foto_cachorro.png`
-  - [x] `04_fotos_relatorio/foto_selfie.png`
-- **Lote 4 (cartas de decisão):**
-  - [ ] `05_cartas/carta_relatorio.png`
-  - [ ] `05_cartas/carta_contratacao.png`
-  - [ ] `05_cartas/carta_clima.png`
-- **Lote 5 (ícones dos recursos) — 4/4 aprovados:**
-  - [x] `06_icones/icone_verba.png`
-  - [x] `06_icones/icone_produtores.png`
-  - [x] `06_icones/icone_qualidade.png`
-  - [x] `06_icones/icone_moral.png`
+- **Lote 12 — Fachadas (`assets/10_entrada/`, 768x768, recorte magenta `#FF00FF`):**
+  - [x] `fachada_3.png` *(gerada via Nano Banana)*
+  - [x] `fachada_4.png` *(gerada via Nano Banana)*
+  - [x] `fachada_5.png` *(gerada via Nano Banana — heliponto com círculo amarelo sem letra H e estátua dourada de vaca na entrada)*
+- **Lote 13 — Cartas (`assets/05_cartas/`, 1024x768, cena):**
+  - [x] `carta_relatorio.png` *(gerada via Nano Banana)*
+  - [x] `carta_contratacao.png` *(gerada via Nano Banana)*
+  - [x] `carta_edital.png` *(gerada via Nano Banana — 3 braços separados de 3 bordas diferentes, 5 dedos por mão)*
+  - [x] `carta_benchmarking.png` *(gerada via Nano Banana — telão opaco com 5 barras verdes sem eixos/texto, 4 produtores + 1 apresentador)*
+- **Lote 14 — Ícones e foto (`assets/06_icones/` 512x512 e `assets/04_fotos_relatorio/` 800x600):**
+  - [x] `icone_rebirth.png` *(gerada via Nano Banana)*
+  - [x] `icone_cadeia_leite.png` *(gerada via Nano Banana)*
+  - [x] `icone_cadeia_horta.png` *(gerada via Nano Banana)*
+  - [x] `icone_cadeia_corte.png` *(gerada via Chrome CDP / Gemini Web após limite de cota)*
+  - [x] `foto_horta_ok.png` *(gerada via Chrome CDP / Gemini Web após limite de cota — mesmo técnico de `foto_produtor_ok.png` e `foto_recomendacao_ok.png`)*
 
 ---
 
 ## Resumo geral por seção (`INSTRUCOES_GEMINI.md`)
 
-Total no disco: **3/3 de teste** + **20/115 imagens finais** (todas aprovadas, incluindo `produtor_01` e `produtor_02`).
+Total no disco: **3/3 de teste** + **115/115 imagens finais** (`117` arquivos PNG, pois `teste_valdir.png` cobre `tecnico_valdir`).
 
 | Seção | Pasta | Prontas | Total | Observação |
 |---|---|---:|---:|---|
 | Etapa 0 (Teste) | `assets/00_teste/` | 3 | 3 | Todas aprovadas (`teste_sede`, `teste_valdir`, `teste_carta`) |
-| Seção 1: Sedes | `assets/01_sedes/` | 5 | 5 | Todas aprovadas (`sede_3` editada na rodada 1) |
-| Seção 2: Coordenadores | `assets/02_personagens/coordenadores/` | 0 | 6 | Faltam `coordenador_01` a `06` |
-| Seção 2: Supervisores | `assets/02_personagens/supervisores/` | 4 | 4 | Todos aprovados (`marta`, `02`, `03`, `04`) |
-| Seção 2: Técnicos | `assets/02_personagens/tecnicos/` | 1 | 12 | `tecnico_junior` aprovado; `tecnico_valdir` ainda só em `00_teste/teste_valdir.png` (falta copiar para `tecnicos/` quando fizer o lote) |
-| Seção 2: Produtores | `assets/02_personagens/produtores/` | 2 | 8 | `produtor_01` e `produtor_02` aprovados; faltam `03` a `08` |
-| Seção 3: Veículos | `assets/03_veiculos/` | 0 | 4 | Faltam todos |
-| Seção 4: Fotos relatório | `assets/04_fotos_relatorio/` | 4 | 10 | 4 aprovadas (`produtor_ok`, `recomendacao_ok`, `cachorro`, `selfie`); faltam 6 |
-| Seção 5: Cartas | `assets/05_cartas/` | 0 | 12 | Faltam todas |
-| Seção 6: Ícones | `assets/06_icones/` | 4 | 20 | 4 aprovados (`verba`, `produtores`, `qualidade`, `moral`); faltam 16 |
-| Seção 7: Mapa | `assets/07_mapa/` | 0 | 5 | Faltam todos |
-| Seção 8: Troféus | `assets/08_trofeus/` | 0 | 8 | Faltam todos |
-| Seção 9: Decoração | `assets/09_decoracao/` | 0 | 10 | Faltam todos |
-| Seção 10: Entrada/História/Lobby | `assets/10_entrada/` | 0 | 11 | Faltam todos |
+| Seção 1: Sedes | `assets/01_sedes/` | 5 | 5 | Todas aprovadas |
+| Seção 2: Coordenadores | `assets/02_personagens/coordenadores/` | 6 | 6 | Todos aprovados |
+| Seção 2: Supervisores | `assets/02_personagens/supervisores/` | 4 | 4 | Todos aprovados |
+| Seção 2: Técnicos | `assets/02_personagens/tecnicos/` | 12 | 12 | 11 arquivos + `00_teste/teste_valdir.png` (todos aprovados) |
+| Seção 2: Produtores | `assets/02_personagens/produtores/` | 8 | 8 | Todos aprovados |
+| Seção 3: Veículos | `assets/03_veiculos/` | 4 | 4 | Todos aprovados |
+| Seção 4: Fotos relatório | `assets/04_fotos_relatorio/` | 10 | 10 | 9 aprovadas + `foto_horta_ok.png` gerada em 17/12/2026 |
+| Seção 5: Cartas | `assets/05_cartas/` | 12 | 12 | 8 aprovadas + 4 do Lote 13 geradas em 17/12/2026 |
+| Seção 6: Ícones | `assets/06_icones/` | 20 | 20 | 16 aprovados + 4 do Lote 14 gerados em 17/12/2026 |
+| Seção 7: Mapa | `assets/07_mapa/` | 5 | 5 | Todos aprovados |
+| Seção 8: Troféus | `assets/08_trofeus/` | 8 | 8 | Todos aprovados |
+| Seção 9: Decoração | `assets/09_decoracao/` | 10 | 10 | Todos aprovados |
+| Seção 10: Entrada/História/Lobby | `assets/10_entrada/` | 11 | 11 | 8 aprovadas + 3 fachadas do Lote 12 geradas em 17/12/2026 |

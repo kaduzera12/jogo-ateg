@@ -1,6 +1,10 @@
 # Início do jogo 100% pronto: o que gerar e em que ordem
 
-Gemini, este arquivo substitui a ordem do `PRIORIDADE_GEMINI.md`. O trabalho foi interrompido por limite de uso em 16/12. **Os Lotes 0 a 11 estão prontos e aprovados** (17/12). Não gere mais nada até o usuário pedir as imagens de "Não gerar agora".
+Gemini, **este é o único arquivo de fila**. Ignore qualquer outra lista de ordem. **Todos os Lotes 0 a 14 (115/115 imagens) estão gerados** em 17/12/2026 (Lotes 0 a 11 já conferidos e aprovados pelo Claude; Lotes 12 a 14 gerados e revisados pelo checklist 6.3, aguardando conferência final do Claude).
+
+**A Etapa 0 (teste de estilo) do `INSTRUCOES_GEMINI.md` já foi feita e aprovada.** Não refaça, não pare nela e ignore o checklist final de lá. As imagens de `00_teste\` são referência de estilo.
+
+**Não gere `tecnico_valdir.png`.** O Valdir do jogo é o `00_teste\teste_valdir.png`, e o jogo já procura lá.
 
 Descrição, tipo e tamanho de cada arquivo estão no `INSTRUCOES_GEMINI.md`, na seção indicada em cada lote. **Todas as regras de lá continuam valendo**, em especial 3.1, 6.1, 6.2 e 6.3.
 
@@ -105,6 +109,29 @@ Referência de estilo: os 4 ícones que já estão na pasta.
 - Revise cada imagem pelo checklist 6.3 antes de entregar.
 - Ao fim de cada lote, diga o que gerou, o que pulou e o que precisou simplificar, e **espere o usuário mandar seguir**.
 
-## Não gerar agora
+## Parte C: meio e fim do jogo (12 imagens que faltam)
 
-São do meio e do fim do jogo, ficam pra depois: `carta_relatorio`, `carta_contratacao`, `carta_edital`, `carta_benchmarking`, `fachada_3`, `fachada_4`, `fachada_5`, `foto_horta_ok`, `icone_rebirth` e os 3 `icone_cadeia_*`.
+### Lote 12: fachadas (3) · Seção 10 → `10_entrada\`
+- [x] `fachada_3.png`
+- [x] `fachada_4.png`
+- [x] `fachada_5.png`
+
+**Referência obrigatória:** `fachada_1.png` e `fachada_2.png` (mesmo ângulo isométrico, mesmo estilo). Tipo recorte, 768x768, fundo magenta. Use o bloco "Fachada e marcador de mapa" da seção 6.1.
+
+### Lote 13: cartas (4) · Seção 5 → `05_cartas\`
+- [x] `carta_relatorio.png`
+- [x] `carta_contratacao.png`
+- [x] `carta_edital.png` (cuidado da tabela 6.2: exatamente três braços, cada um vindo de uma borda diferente, nenhum se toca)
+- [x] `carta_benchmarking.png` (cuidado da tabela 6.2: telão opaco com 5 barras verdes simples, sem eixos nem rótulos; usar o bloco de tela)
+
+**Referência de estilo:** as 8 cartas já prontas na mesma pasta. Tipo cena, 1024x768.
+
+### Lote 14: ícones e foto (5)
+- [x] `06_icones\icone_rebirth.png` (broto saindo de uma moeda dourada)
+- [x] `06_icones\icone_cadeia_leite.png` (latão de leite)
+- [x] `06_icones\icone_cadeia_corte.png` (cabeça de boi simpática)
+- [x] `06_icones\icone_cadeia_horta.png` (cesta de verduras)
+- [x] `04_fotos_relatorio\foto_horta_ok.png` (técnico mostrando irrigação nova a uma produtora na horta)
+
+**Ícones:** recorte 512x512, referência de estilo os ícones já prontos da pasta.
+**foto_horta_ok:** cena 800x600. Referência obrigatória: `foto_produtor_ok.png` e `foto_recomendacao_ok.png`. O técnico é o mesmo delas, com a mesma roupa. Foto "certa": sem nenhum defeito.

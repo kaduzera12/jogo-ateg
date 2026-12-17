@@ -1,19 +1,19 @@
 # ATeG Tycoon: onde paramos
 
-Salvo em 16/12/2026. Atualizado em 17/12: projeto no GitHub (https://github.com/kaduzera12/jogo-ateg) com `README.md` e `docs/DESIGN.md`; todas as imagens do início do jogo (Lotes 0 a 11) geradas, conferidas e aprovadas.
+Salvo em 16/12/2026. Atualizado em 17/12/2026: projeto no GitHub (https://github.com/kaduzera12/jogo-ateg) com `README.md` e `docs/DESIGN.md`; todas as **115/115 imagens** do jogo geradas (Lotes 0 a 11 conferidos e aprovados pelo Claude; Lotes 12 a 14 gerados e revisados pelo checklist 6.3, prontos para conferência final do Claude).
 
 ## Para retomar
 
 1. **Imagens:** o Gemini lê o **`INICIO_COMPLETO_GEMINI.md`** (a fila) junto com o **`INSTRUCOES_GEMINI.md`** (estilo, regras e descrição de cada imagem). Mandar:
    > A pasta do projeto neste computador é `CAMINHO_DESTE_PC\jogo-ateg`. Nos arquivos .md, onde aparecer `C:\Users\carlos.reis\Documents\CARLOS EDUARDO\jogo-ateg`, use esse caminho no lugar. Leia o INSTRUCOES_GEMINI.md e o INICIO_COMPLETO_GEMINI.md. Os Lotes 0 a 11 estão prontos; só gere as imagens de "Não gerar agora" quando o Carlos pedir.
 
-   Ignorar o `PRIORIDADE_GEMINI.md` (fila antiga).
-2. **Revisão:** juntar 2 ou 3 lotes e pedir pro Claude analisar de uma vez. O Lote 3 (fotos de fraude) vale olhar assim que sair.
+   O `INICIO_COMPLETO_GEMINI.md` é a única fila. Todos os Lotes 0 a 14 (115/115 imagens) foram gerados em 17/12/2026.
+2. **Revisão:** pedir para o Claude fazer a conferência final dos Lotes 12 a 14 (12 imagens).
 3. **Jogar:** dois cliques em `jogo\JOGAR.bat`.
 
-## Imagens: 103 de 115 prontas, todas conferidas e aprovadas (17/12)
+## Imagens: 115 de 115 prontas (17/12/2026)
 
-O **início do jogo está 100% coberto** (Lotes 0 a 11 do `INICIO_COMPLETO_GEMINI.md`). Faltam só as 12 do meio e do fim, que ainda não devem ser geradas.
+Todas as **115 imagens** do jogo estão geradas no disco (117 arquivos PNG contando as 3 de teste em `00_teste/`, já que `teste_valdir.png` é o Valdir do jogo). Os Lotes 0 a 11 (103 imagens) já foram conferidos e aprovados pelo Claude; os Lotes 12 a 14 (12 imagens) foram gerados e revisados pelo checklist 6.3 em 17/12/2026 e aguardam conferência final do Claude.
 
 | Grupo | Prontas | Falta |
 |---|---|---|
@@ -22,10 +22,10 @@ O **início do jogo está 100% coberto** (Lotes 0 a 11 do `INICIO_COMPLETO_GEMIN
 | Coordenadores (avatares) | 6/6 | nada |
 | Técnicos | 12/12 | nada |
 | Produtores | 8/8 | nada |
-| Fotos de relatório | 9/10 | horta_ok |
-| Cartas de situação | 8/12 | relatorio, contratacao, edital, benchmarking |
-| Ícones | 16/20 | rebirth, cadeia_leite, cadeia_corte, cadeia_horta |
-| Entrada, história e cidade | 8/11 | fachada_3, fachada_4, fachada_5 |
+| Fotos de relatório | 10/10 | nada |
+| Cartas de situação | 12/12 | nada |
+| Ícones | 20/20 | nada |
+| Entrada, história e cidade | 11/11 | nada |
 | Veículos | 4/4 | nada |
 | Mapa | 5/5 | nada |
 | Troféus | 8/8 | nada |
@@ -58,6 +58,5 @@ O Valdir usa o arquivo `assets\00_teste\teste_valdir.png`; o jogo já procura l�
 - `INSTRUCOES_GEMINI.md`: estilo, regras de imagem e a descrição de cada uma das 115
 - `INICIO_COMPLETO_GEMINI.md`: **a fila atual do Gemini**
 - `AJUSTES_GEMINI.md`: ajustes já feitos e aprovados (rodada 2 concluída)
-- `PRIORIDADE_GEMINI.md`: fila antiga, substituída
 - `prototipo.html`: protótipo antigo de 6 meses
 - `jogo\dados\save.json`: o save dos jogadores (criado na primeira partida)

@@ -45,10 +45,9 @@ jogo-ateg/
 ├── PROGRESSO.md           ONDE PARAMOS: status das imagens, testes pendentes, melhorias
 ├── CONTINUAR_EM_CASA.md   guia de retomada em outro PC
 ├── INSTRUCOES_GEMINI.md   bíblia da arte: estilo, regras e descrição das 115 imagens
-├── INICIO_COMPLETO_GEMINI.md  fila ATUAL de geração de imagens (Lotes 0 a 11)
+├── INICIO_COMPLETO_GEMINI.md  fila ÚNICA de geração de imagens (Lotes 0 a 14; faltam 12 a 14)
 ├── AJUSTES_GEMINI.md      correções de imagem já feitas (formato erro + solução)
-├── PROGRESSO_ARTE.md      relatório do Gemini de 16/12 (desatualizado, ver abaixo)
-└── PRIORIDADE_GEMINI.md   fila antiga, SUBSTITUÍDA pelo INICIO_COMPLETO_GEMINI.md
+└── PROGRESSO_ARTE.md      relatório do Gemini de 16/12 (desatualizado, ver abaixo)
 ```
 
 **Qual arquivo vale quando dois discordam:** `PROGRESSO.md` é a fonte do status (103 de 115 imagens prontas e aprovadas em 17/12).
