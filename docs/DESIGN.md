@@ -115,4 +115,4 @@ Ver também `PROGRESSO.md`.
 - **Poucas cartas de dilema** (14): vão repetir rápido.
 - **Fotos "certas" mostram o Valdir**, mas aparecem em relatórios de qualquer técnico. Precisa de versões por técnico ou fotos sem técnico identificável.
 - **Balanceamento** depois que gente de verdade jogar.
-- **Imagens:** 21 de 115 prontas. A fila está no `INICIO_COMPLETO_GEMINI.md`.
+- **Imagens:** 103 de 115 prontas; o início do jogo está completo (ver `PROGRESSO.md`). A fila está no `INICIO_COMPLETO_GEMINI.md`.

@@ -51,7 +51,7 @@ jogo-ateg/
 └── PRIORIDADE_GEMINI.md   fila antiga, SUBSTITUÍDA pelo INICIO_COMPLETO_GEMINI.md
 ```
 
-**Qual arquivo vale quando dois discordam:** `PROGRESSO.md` é a fonte do status (21 de 115 imagens prontas e aprovadas).
+**Qual arquivo vale quando dois discordam:** `PROGRESSO.md` é a fonte do status (103 de 115 imagens prontas e aprovadas em 17/12).
 
 ---
 

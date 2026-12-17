@@ -347,7 +347,8 @@ function trofeus(tem,voltar){
 }
 
 /* ---------- rede ---------- */
-const LOTES=[[6,8],[27,4],[52,4],[75,8],[6,58],[27,66],[52,66],[75,58],[17,33],[66,33],[41,35],[41,0]];
+// os 8 lotes cercados do lobby_cidade.png (canto superior esquerdo da fachada, em % do palco 16:9)
+const LOTES=[[28.4,9.3],[56.6,9.3],[12,22.2],[73,22.2],[11.3,49.5],[73.8,49.5],[26.9,64.8],[57.9,64.8]];
 let pagina=0;
 async function cidade(){
   const j=await api('cidade'); if(!j)return;

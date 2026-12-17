@@ -18,19 +18,19 @@ Comece por aqui. O detalhe completo do andamento está no `PROGRESSO.md`.
 - [ ] Testar o modo de 1 mês por dia (`"minutos_por_mes": 1440` no `jogo\config.json`; hoje está 0 = tempo liberado)
 - [ ] Mostrar pra um colega sem explicar nada
 
-### Imagens (21 de 115 prontas), nesta ordem
-- [ ] Lote 0: capa e 4 cenas da história (5)
-- [ ] Lote 1: avatares dos coordenadores (6)
-- [ ] Lote 2: produtores 03 a 08 (6, o 01 e o 02 estão prontos)
-- [ ] Lote 3: fotos de fraude (5) **pedir pro Claude conferir assim que sair**
-- [ ] Lote 4: ícones do início (12)
-- [ ] Lote 5: cartas de situação do início (8)
-- [ ] Lote 6: técnicos pra contratar (10)
-- [ ] Lote 7: cidade (3)
-- [ ] Lote 8: mapa (5)
-- [ ] Lote 9: frota (4)
-- [ ] Lote 10: troféus (8)
-- [ ] Lote 11: decoração (10)
+### Imagens (103 de 115 prontas: o início do jogo está completo)
+- [x] Lote 0: capa e 4 cenas da história (5)
+- [x] Lote 1: avatares dos coordenadores (6)
+- [x] Lote 2: produtores 03 a 08 (6, o 01 e o 02 estão prontos)
+- [x] Lote 3: fotos de fraude (5) **pedir pro Claude conferir assim que sair**
+- [x] Lote 4: ícones do início (12)
+- [x] Lote 5: cartas de situação do início (8)
+- [x] Lote 6: técnicos pra contratar (10)
+- [x] Lote 7: cidade (3)
+- [x] Lote 8: mapa (5)
+- [x] Lote 9: frota (4)
+- [x] Lote 10: troféus (8)
+- [x] Lote 11: decoração (10)
 - [ ] Depois: as 12 do meio e do fim (lista no fim do `INICIO_COMPLETO_GEMINI.md`)
 
 ### Melhorias no jogo
@@ -42,7 +42,7 @@ Comece por aqui. O detalhe completo do andamento está no `PROGRESSO.md`.
 
 Os `.md` dele foram escritos com o caminho do PC do trabalho. **Troque o caminho abaixo pelo da sua casa** e cole:
 
-> A pasta do projeto neste computador é `COLE_AQUI_O_CAMINHO\jogo-ateg`. Nos arquivos .md, onde aparecer `C:\Users\carlos.reis\Documents\CARLOS EDUARDO\jogo-ateg`, use esse caminho no lugar. Leia o INICIO_COMPLETO_GEMINI.md, retome pelo Lote 0, pule o que já existe na pasta e pare quando terminar o lote.
+> A pasta do projeto neste computador é `COLE_AQUI_O_CAMINHO\jogo-ateg`. Nos arquivos .md, onde aparecer `C:\Users\carlos.reis\Documents\CARLOS EDUARDO\jogo-ateg`, use esse caminho no lugar. Leia o INSTRUCOES_GEMINI.md e o INICIO_COMPLETO_GEMINI.md. Os Lotes 0 a 11 estão prontos; só gere as imagens de "Não gerar agora" quando eu pedir.
 
 Se usar o Gemini pelo site, anexe o `INSTRUCOES_GEMINI.md`, o `INICIO_COMPLETO_GEMINI.md` e as imagens de referência que o lote pedir, e salve cada imagem na pasta com o nome exato.
 
