@@ -41,6 +41,7 @@ jogo-ateg/
 ├── assets/                imagens, carregadas pelo nome; salvou com o nome certo, é só dar F5
 ├── prototipo.html         protótipo antigo de 6 meses (só referência)
 ├── docs/DESIGN.md         decisões de design, mecânicas e as regras reais que o jogo ensina
+├── CHANGELOG.md           o que mudou, por data
 ├── PROGRESSO.md           ONDE PARAMOS: status das imagens, testes pendentes, melhorias
 ├── CONTINUAR_EM_CASA.md   guia de retomada em outro PC
 ├── INSTRUCOES_GEMINI.md   bíblia da arte: estilo, regras e descrição das 115 imagens
@@ -68,7 +69,7 @@ Mexer nas regras e nos números → `jogo/regras.py`. Mexer na tela → `jogo/we
 Os `.md` do Gemini têm o caminho do PC do trabalho (`C:\Users\carlos.reis\Documents\CARLOS EDUARDO\jogo-ateg`). Em outro PC, diga ao Gemini para trocar pelo caminho local (texto pronto no `CONTINUAR_EM_CASA.md`).
 
 ### Colaboração (GitHub)
-Contribuições entram por **fork + Pull Request**, revisado e aprovado pelo dono do repositório. A branch `main` é protegida.
+Contribuições entram por **fork + Pull Request**, revisado e aprovado pelo dono do repositório. A branch `main` é protegida. O PR já abre com um modelo para preencher (o que mudou, por que, como testar), e toda mudança ganha uma linha no `CHANGELOG.md`.
 
 **Uma vez só:**
 1. No GitHub, clique em **Fork** (canto superior direito) para criar sua cópia.
