@@ -36,7 +36,10 @@
   .veu{position:absolute;inset:0;background:#241d1daa;display:flex;align-items:center;justify-content:center;z-index:5}
   .janela{width:66%;max-height:94%;overflow-y:auto}
   .janela.estreita{width:44%}
-  .arte{width:100%;height:11em;object-fit:cover;border-radius:.6em;border:.15em solid var(--tinta);margin-bottom:.8em}
+  .cartaflex{display:flex;flex-direction:column;align-items:center;gap:.7em;margin-bottom:.4em}
+  .cartaflex>div:not(.arte){width:100%}
+  .cartaflex h2{text-align:center;margin-bottom:.3em}
+  .arte{width:58%;flex:none;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:.8em;border:.2em solid var(--tinta);box-shadow:0 .4em 0 #3b2f2f55}
   .fotos{display:flex;gap:.8em;margin:.7em 0}
   .fotos>*{width:15em;height:11.25em;object-fit:cover;border-radius:.6em;border:.15em solid var(--tinta);cursor:zoom-in}
   .semfoto{display:flex;align-items:center;justify-content:center;background:#e6e0d0;color:#8a7d68;font-style:italic;height:4em!important;cursor:default!important}
@@ -237,13 +240,17 @@ function mesa(){
   if(k.aula){
     const f=el('div','fala');f.append(moldura(P.sup('marta'),'👩‍🏫'),el('div','',`<h2>📘 ${k.titulo}</h2>${k.html}`));c.append(f);
   }else{
-    if(k.arte)c.append(img(P.carta(k.arte),'arte','📄'));
     if(k.relatorio){
       const h=el('div','cab');
-      h.append(moldura(k.tecnico?P.tecnico(k.tecnico):['_sem'],'🧢'),el('div','',`<h2 style="margin:0">${k.titulo}</h2>relatório de <b>${esc(k.quem)}</b>`),moldura(P.produtor(k.produtor),'👒'));
-      c.append(h);
-    }else c.append(el('h2','',k.titulo));
-    c.append(el('div','',k.html));
+      h.append(moldura(k.tecnico?P.tecnico(k.tecnico):['06_icones/icone_tecnico'],'🥾'),el('div','',`<h2 style="margin:0">${k.titulo}</h2>relatório de <b>${esc(k.quem)}</b>`),moldura(P.produtor(k.produtor),'👒'));
+      c.append(h,el('div','',k.html));
+    }else{
+      // a ilustração aparece inteira (4:3) ao lado do texto, sem cortar nem esticar
+      const lin=el('div','cartaflex');
+      if(k.arte)lin.append(img(P.carta(k.arte),'arte','📄'));
+      lin.append(el('div','',`<h2>${k.titulo}</h2>${k.html}`));
+      c.append(lin);
+    }
     if(k.relatorio){
       const f=el('div','fotos');
       if(!k.fotos.length)f.append(el('div','semfoto','sem fotos anexadas'));
@@ -278,12 +285,12 @@ function resultado(r){
 }
 async function fecharMes(){
   const antes=E.mes, j=await api('fechar'); if(!j)return;
-  const c=fechavel('estreita');
-  c.innerHTML=`<h2>Fim do mês ${antes}</h2>`+j.fechamento.map(x=>`<p>${x}</p>`).join('');
   const t=j.fechamento.join(' ');
-  if(t.includes('Auditoria')||t.includes('💥'))c.prepend(img(P.carta('auditoria'),'arte','🔎'));
-  else if(t.includes('demissão'))c.prepend(img(P.carta('demissao'),'arte','📦'));
-  else if(t.includes('Benchmarking'))c.prepend(img(P.carta('benchmarking'),'arte','📊'));
+  const arte=(t.includes('Auditoria')||t.includes('💥'))?['auditoria','🔎']:t.includes('demissão')?['demissao','📦']:t.includes('Benchmarking')?['benchmarking','📊']:null;
+  const c=fechavel(arte?'':'estreita');
+  const corpo=`<h2>Fim do mês ${antes}</h2>`+j.fechamento.map(x=>`<p>${x}</p>`).join('');
+  if(arte){const lin=el('div','cartaflex');lin.append(img(P.carta(arte[0]),'arte',arte[1]),el('div','',corpo));c.append(lin)}
+  else c.innerHTML=corpo;
   const o=el('div','ops');o.append(botao('Continuar',escritorio,'prim'));c.append(o);
 }
 function novidades(){

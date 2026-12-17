@@ -235,21 +235,27 @@ def op(icone, texto, sub, msg, ef=None, **extra):
     return o
 
 
-def relatorio(j, conceito=None, treino=False):
+def relatorio(j, conceito=None, treino=False, usados=None):
+    usados = [] if usados is None else usados    # erros já usados nos outros relatórios do mesmo mês
     sabe = [c for c in ORDEM if c in j["caderno"] or c == conceito]
     tid = random.choice(j["techs"]) if j["techs"] and random.random() < 0.75 else None
     chance, tipico, _ = TRACOS.get(tid, (0.5, None, ""))
     ruim = True if treino else random.random() < chance
     erro = None
     if ruim:
+        # evita repetir o mesmo tipo de erro nos relatórios do mês e nos que já esperam auditoria
+        espera = [b.get("erro") for b in j["bombas"] if b.get("relatorio")] + usados
+        livres = [e for e in sabe if e not in espera] or list(sabe)
         if treino:
             erro = conceito
-        elif tipico in sabe and random.random() < 0.5:
+        elif tipico in livres and random.random() < 0.5:
             erro = tipico
-        elif conceito and random.random() < 0.6:
+        elif conceito in livres and random.random() < 0.6:
             erro = conceito
         else:
-            erro = random.choice(sabe)
+            erro = random.choice(livres)
+        if not treino:
+            usados.append(erro)
     remota = (erro == "remota") or (erro is None and "remota" in sabe and random.random() < 0.18)
     r = {"fotos": ["produtor_ok", "recomendacao_ok"], "ini": random.randrange(7 * 60, 9 * 60, 5),
          "dur": random.randrange(230, 260, 5), "outras": [], "tec": 2, "ger": 1,
@@ -329,7 +335,7 @@ def relatorio(j, conceito=None, treino=False):
     if ruim:
         bomba = None
         if not treino:
-            bomba = {"em": 2, "relatorio": True,
+            bomba = {"em": 2, "relatorio": True, "erro": erro,
                      "ef": {"verba": -3 * pag, "qual": -12},
                      "msg": "💥 <b>Auditoria</b> no relatório “%s” (%s), que você aprovou. %s" % (sitios[0], quem, motivo)}
         aprovar = op("aprovar", "Aprovar", "recebe o pagamento agora",
@@ -542,7 +548,9 @@ def montar_mes(j):
     total = 9 if f != "early" else (4 if j["mes"] <= 3 else 6)
     pool = DILEMAS["early"] if f == "early" else (DILEMAS["mid"] if f == "mid" else DILEMAS["mid"] + DILEMAS["late"] * 2)
     n_dil = 1 if total <= 4 else (2 if total <= 6 else 3)
-    resto = [relatorio(j, novo[0] if novo else None) if (j["caderno"] or novo) else None for _ in range(total - n_dil)]
+    usados = []
+    resto = [relatorio(j, novo[0] if novo else None, usados=usados) if (j["caderno"] or novo) else None
+             for _ in range(total - n_dil)]
     resto = [x for x in resto if x]
     escolhidos = []                      # sem repetir o mesmo dilema no mesmo mês
     for m in random.sample(pool, len(pool)):
@@ -641,7 +649,17 @@ def fechar_mes(j):
     j["mes"] += 1
     j["invest"] = 0
     agora = [b for b in j["bombas"] if b["mes"] <= j["mes"]]
-    j["bombas"] = [b for b in j["bombas"] if b["mes"] > j["mes"]]
+    if any(b.get("relatorio") for b in agora):
+        # a auditoria de relatórios é uma só: quando ela vem, pega TUDO o que está pendente e zera a conta,
+        # pra não voltar meses depois cobrando os mesmos erros de novo
+        ja = {id(b) for b in agora}
+        agora += [b for b in j["bombas"] if b.get("relatorio") and id(b) not in ja]
+        n_rel = sum(1 for b in agora if b.get("relatorio"))
+        if n_rel > 1:
+            linhas.append("💥 <b>A Central fechou a conta:</b> a auditoria achou %d relatórios irregulares que você aprovou. "
+                          "Daqui pra frente a conta está zerada." % n_rel)
+    pegos = {id(b) for b in agora}
+    j["bombas"] = [b for b in j["bombas"] if id(b) not in pegos]
     for b in agora:
         aplicar(j, b["ef"])
         linhas.append(b["msg"] + " <b>(%+d de verba)</b>" % b["ef"].get("verba", 0))
