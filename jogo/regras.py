@@ -510,6 +510,14 @@ DILEMAS = {
 }
 
 
+# saída gratuita oferecida quando a regional está em crise (texto do botão, mensagem)
+CONVERSAS = [
+    ("Conversa franca com a equipe", "Você abriu os números sem enfeite. Ninguém gostou, mas todo mundo entendeu."),
+    ("Pedir paciência e prometer prazo", "Você marcou uma data pra resolver. A equipe anotou. Em caneta."),
+    ("Reunião de café, só pra ouvir", "Não resolveu nada, mas ouvir ajudou. O café ajudou mais."),
+]
+
+
 def dilema(j, modelo):
     arte, titulo, texto, ops_ = modelo
     ops_final = []
@@ -534,6 +542,12 @@ def dilema(j, modelo):
             o["ef"]["verba"] = din(j, bom if ok else mau)
             o["msg"] = "Vieram, olharam e estava em ordem. Teve repasse de bônus." if ok else "Vieram. Olharam. Acharam."
         ops_final.append(o)
+    # regional em crise (moral baixa ou caixa curto): sempre tem uma saída sem custo que não piora a moral
+    if (j["moral"] < 50 or j["verba"] < 3000) and not any(
+            "verba" not in o["ef"] and o["ef"].get("moral", 0) > 0 and not o.get("bomba") and not o.get("sai")
+            for o in ops_final):
+        t, msg = random.choice(CONVERSAS)
+        ops_final.append(op("moral", t, "sem custo", msg, {"moral": 4}))
     return carta(titulo, "<p>%s</p>" % texto, ops_final, arte=arte)
 
 
@@ -643,8 +657,13 @@ def fechar_mes(j):
     if j["moral"] < 65 and j["verba"] >= 0:
         aplicar(j, {"moral": 6})
     if j["verba"] < 0:
-        aplicar(j, {"moral": -15, "qual": -5})
-        linhas.append("🔻 <b>Caixa no vermelho.</b> O salário atrasou. Moral -15, qualidade -5.")
+        folha = n_tec(j) * SALARIO_TEC + j["sups"] * SALARIO_SUP
+        if -j["verba"] < folha:      # rombo pequeno (menos de uma folha): pesa menos, dá pra reagir
+            aplicar(j, {"moral": -8, "qual": -3})
+            linhas.append("🔻 <b>Caixa no vermelho.</b> O salário atrasou uns dias. Moral -8, qualidade -3. Ainda dá pra reagir.")
+        else:
+            aplicar(j, {"moral": -15, "qual": -5})
+            linhas.append("🔻 <b>Caixa no vermelho.</b> O salário atrasou. Moral -15, qualidade -5.")
 
     j["mes"] += 1
     j["invest"] = 0

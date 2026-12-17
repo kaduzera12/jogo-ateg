@@ -54,6 +54,7 @@ O Valdir usa o arquivo `assets\00_teste\teste_valdir.png`; o jogo já procura l�
 - [x] Auditoria de relatórios única: quando ela vem, cobra todos os relatórios irregulares pendentes de uma vez e zera a conta (não volta depois pelos mesmos erros). Os relatórios de um mesmo mês e os que esperam auditoria evitam repetir o tipo de erro. Dilemas de risco seguem no prazo próprio
 - [x] Ilustração da carta de decisão e do aviso de fim de mês: inteira (4:3), grande e centralizada no topo, sem cortar nem esticar (antes aparecia uma faixa cortada e borrada)
 - [x] Relatório de técnico sem nome mostra o ícone da botina (antes aparecia um quadrado vazio)
+- [x] Recuperação de crise (moral baixa + caixa curto): com moral < 50 ou caixa < 3.000, todo dilema ganha uma 4ª opção grátis ("Conversa franca com a equipe", moral +4), caso ainda não tenha uma saída segura. Caixa negativo menor que uma folha de pagamento tira -8 de moral e -3 de qualidade (antes -15 e -5); rombo maior continua com a penalidade cheia
 - [x] Backup automático: uma cópia do save por dia em `jogo\dados\backup\`, guarda as 14 mais recentes (não vai pro GitHub)
 - [x] Simulação em 17/12: 300 jogadores aleatórios por 40 meses sem erro; um jogador competente simulado chega à 1ª promoção em torno do mês 39 (entre 21 e 105)
 - [ ] Testar de um PC pro outro na rede (e o aviso do firewall)
