@@ -184,6 +184,7 @@ function historia(i){
   if(i>=HIST.length)return escritorio();
   limpar(); $t.append(img(P.entrada('historia_'+(i+1)),'fundo',['🏚️','🔑','🚗','🏢'][i]));
   const c=el('div','caixa legenda','<p>'+HIST[i]+'</p>'),o=el('div','ops');
+  if(i>0)o.append(botao('◀ Voltar',()=>historia(i-1)));
   o.append(botao('Pular história',escritorio),botao('Continuar ▶',()=>historia(i+1),'prim'));
   c.append(o);$t.append(c);
 }
@@ -216,8 +217,17 @@ function escritorio(){
   if(E.noticias.length) l.append(botao(`Novidades<small>${E.noticias.length}</small>`,novidades,'','alerta'));
   if(E.postits.length){const p=el('div','caixa','<b>Na sua mesa</b>');
     E.postits.slice(0,4).forEach(x=>p.append(el('div','postit',`<small>${esc(x.de)}:</small><br>${esc(x.texto)}`)));l.append(p)}
+  l.append(botao('Sair',sair));
   $t.append(l);
 }
+async function sair(){await api('sair');token='';E=null;sessionStorage.removeItem('ateg');capa()}
+// Esc faz o mesmo que o botão de voltar da tela aberta
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if($lupa.style.display==='flex'){$lupa.style.display='none';return}
+  const b=[...$t.querySelectorAll('button')].filter(x=>/Voltar|Cancelar|Melhor não/.test(x.innerText)).pop();
+  if(b)b.click();
+});
 function fechavel(cls){escritorio();const c=janela(cls);return c}
 function rodape(c,...bs){const o=el('div','ops');o.append(...bs,botao('Voltar',escritorio));c.append(o)}
 
@@ -278,7 +288,7 @@ async function fecharMes(){
 }
 function novidades(){
   const c=fechavel('estreita');c.innerHTML='<h2>Enquanto você estava fora</h2>'+E.noticias.map(x=>`<p>${x}</p>`).join('');
-  const o=el('div','ops');o.append(botao('Beleza',async()=>{if(await api('lido'))escritorio()},'prim'));c.append(o);
+  const o=el('div','ops');o.append(botao('Beleza',async()=>{if(await api('lido'))escritorio()},'prim'),botao('Voltar',escritorio));c.append(o);
 }
 
 /* ---------- gestão ---------- */

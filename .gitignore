@@ -1,5 +1,7 @@
 # Save dos jogadores (cada um tem o seu)
 jogo/dados/save.json
+jogo/dados/save.json.tmp
+jogo/dados/backup/
 
 # Notas pessoais e documento interno do SENAR — não vão pro repo público
 memoria/

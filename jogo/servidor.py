@@ -6,6 +6,7 @@ import json
 import mimetypes
 import os
 import secrets
+import shutil
 import socket
 import sys
 import threading
@@ -51,6 +52,22 @@ def salvar():
     with open(SAVE + ".tmp", "w", encoding="utf-8") as f:
         json.dump(mundo, f, ensure_ascii=False)
     os.replace(SAVE + ".tmp", SAVE)
+    backup_diario()
+
+
+def backup_diario():
+    """Uma cópia do save por dia em dados/backup/, guardando as 14 mais recentes."""
+    try:
+        pasta = os.path.join(DADOS, "backup")
+        os.makedirs(pasta, exist_ok=True)
+        alvo = os.path.join(pasta, "save_%s.json" % time.strftime("%Y-%m-%d"))
+        if not os.path.exists(alvo):
+            shutil.copyfile(SAVE, alvo)
+        antigos = sorted(f for f in os.listdir(pasta) if f.startswith("save_") and f.endswith(".json"))[:-14]
+        for f in antigos:
+            os.remove(os.path.join(pasta, f))
+    except OSError:
+        pass                          # backup nunca pode derrubar o jogo
 
 
 def hash_pin(pin, sal):
@@ -227,6 +244,9 @@ def api(rota, d):
     eu_id = s["j"]
     j = mundo["jogadores"][eu_id]
     out = {}
+    if rota == "sair":
+        sessoes.pop(str(d.get("token", "")), None)
+        return {}
     if rota == "estado":
         return {"estado": estado(eu_id)}
     elif rota == "cidade":

@@ -89,7 +89,11 @@ ORDEM = [c[0] for c in CONCEITOS]
 
 SITIOS = ["Sítio Boa Esperança", "Chácara São José", "Fazenda Primavera", "Sítio Três Irmãos",
           "Estância Ipê", "Chácara Santa Rita", "Fazenda Aurora", "Sítio Recanto", "Fazenda São Bento",
-          "Chácara Boa Sorte", "Sítio Água Limpa", "Fazenda Guavira", "Sítio do Tuiuiú", "Estância Piúva"]
+          "Chácara Boa Sorte", "Sítio Água Limpa", "Fazenda Guavira", "Sítio do Tuiuiú", "Estância Piúva",
+          "Sítio Pé de Ipê", "Chácara Vale Verde", "Fazenda Rio Claro", "Sítio Cabeceira Alegre",
+          "Chácara Beira-Rio", "Fazenda Santa Luzia", "Sítio Cerrado Doce", "Fazenda Nova Esperança",
+          "Sítio Mata Verde", "Chácara Pôr do Sol", "Sítio Cantinho do Céu", "Fazenda Bela Vista",
+          "Estância Nhandu", "Sítio Capim Dourado", "Chácara Dois Coqueiros", "Fazenda Água Boa"]
 OR_TEC = ["ajustar a dieta das vacas", "piquetear o pasto", "vermifugar os bezerros", "cercar a nascente",
           "limpar o bebedouro", "separar as vacas secas", "trocar o sal mineral", "corrigir o solo",
           "instalar gotejamento", "fazer rotação nos canteiros", "vacinar o lote"]
@@ -101,7 +105,10 @@ DESCULPA = ["o produtor disse que por telefone tava bom", "estava muito calor",
             "a gasolina está cara", "era véspera de feriado"]
 FALAS = ["Tudo dentro dos conformes, chefe.", "Visita excelente.", "Pode aprovar tranquilo.",
          "Produtor muito satisfeito.", "Dia puxado mas rendeu.", "Segue pra sua análise.",
-         "Essa foi boa.", "Qualquer coisa me liga. De preferência não liga."]
+         "Essa foi boa.", "Qualquer coisa me liga. De preferência não liga.",
+         "O produtor mandou lembranças.", "Choveu, mas deu pra fazer.", "Registrei tudo certinho.",
+         "Deu tudo certo, só o café que acabou.", "Produtor animado com o resultado.",
+         "Foi uma visita tranquila.", "Tô devendo o almoço, mas a visita foi boa."]
 FOTOS_RUINS = [
     ("cachorro", "A “foto da recomendação” era um cachorro."),
     ("dedo", "A foto da recomendação era o dedo do técnico na lente."),
@@ -377,6 +384,32 @@ DILEMAS = {
     ("qualidade", "Celulares novos pra equipe", -1200, 9, 4, "As fotos agora têm foco.", {}),
     ("moral", "Churrasco", -900, 0, 15, "Historicamente, a melhor política pública.", {}),
     ("verba", "Guardar", 0, 0, -3, "Você guardou. Ninguém vai te agradecer por isso.", {})),
+  D("clima", "A ponte caiu", "A ponte do córrego foi levada pela chuva e três sítios ficaram isolados. Os técnicos esperam sua ordem.",
+    ("verba", "Alugar um trator pra abrir caminho", -1800, 5, 6, "O trator chegou, e os produtores agradeceram com queijo.", {}),
+    ("tecnico", "Ir a pé, pela pinguela", -200, 3, -6, "Chegaram todos. Um deles perdeu a botina no córrego e ainda não superou.", {}),
+    ("moral", "Esperar a água baixar", 0, -4, -2, "Choveu mais três dias. Os sítios continuam isolados e muito bem informados.", {})),
+  D("verba", "Patrocínio da cooperativa", "A cooperativa da cidade quer pagar o almoço dos dias de campo em troca de ter o nome nos cartazes.",
+    ("verba", "Aceitar o patrocínio", 1500, -2, 2, "O almoço foi ótimo. O nome da cooperativa ficou em tudo, até no café.",
+     {"risco": (0.3, 2, -2500, -6, 0, "A cooperativa passou a pedir favores que você não podia fazer.")}),
+    ("produtores", "Aceitar só o almoço", 600, 2, 3, "Comida boa e sem compromisso. A conta fecha, e a consciência também.", {}),
+    ("qualidade", "Recusar e seguir independente", 0, 5, -1, "Ficou tudo mais simples. Só o almoço que ficou mais magro.", {})),
+  D("conflito", "Dois técnicos, um produtor", "O mesmo produtor foi “adotado” por dois técnicos, e os dois querem fazer a visita do mês.",
+    ("supervisor", "Você divide as propriedades", 0, 4, -4, "Dividiu no papel. Na prática os dois continuaram ligando pro produtor.", {}),
+    ("verba", "Visita conjunta, mesmo gastando dobrado", -800, 6, 5, "O produtor recebeu dois técnicos e fez café pra três. Ficou comovido.", {}),
+    ("moral", "Quem chegou primeiro leva", 0, -2, -8, "O que chegou depois saiu batendo a porta. A do carro.", {})),
+  D("capacitacao", "Sistema novo", "O sistema de registro das visitas mudou de tela e ninguém acha o botão de sincronizar.",
+    ("verba", "Treinar com o suporte", -900, 8, 3, "Três horas de treino e um técnico que descobriu o botão azul.", {}),
+    ("tecnico", "Deixar o Júnior ensinar", 0, 3, 2, "O Júnior ensinou todo mundo e agora é o suporte oficial. Ele não pediu isso.", {}),
+    ("moral", "Cada um se vira", 0, -6, -6, "Ninguém achou o botão. Alguém achou um botão que apagava tudo.", {})),
+  D("demissao", "Folga pro casamento", "Um técnico pediu folga na mesma semana do casamento da irmã, que também é semana de fechamento.",
+    ("moral", "Dar a folga", 0, -2, 10, "Ele voltou de gravata e com doce pra equipe inteira.", {}),
+    ("verba", "Dar a folga e cobrir a visita com hora extra", -700, 3, 6, "Todo mundo feliz, menos o relógio de ponto.", {}),
+    ("glosar", "Negar, é semana de fechamento", 0, 2, -12, "Ele foi no casamento mesmo assim, e você ganhou uma advertência da mãe dele no grupo da família.", {"sai": 0.15})),
+  D("relatorio", "A pilha cresceu", "A pilha de relatórios atrasados chegou na altura do ventilador.",
+    ("verba", "Contratar um estagiário", -1500, 8, 2, "O estagiário organizou tudo por cor. Ninguém entendeu o sistema, mas funcionou.", {}),
+    ("moral", "Mutirão no sábado, com pizza", -700, 6, 4, "Pizza resolve muita coisa. Quase tudo, na verdade.", {}),
+    ("devolver", "Empurrar pro mês que vem", 0, -8, 0, "A pilha ganhou outra pilha ao lado.",
+     {"risco": (0.5, 2, -1800, -8, 0, "A pilha desabou, e o prazo junto.")})),
  ],
  "mid": [
   D("edital", "Edital disputado", "Saiu um edital com bônus, mas o prazo é apertado e a equipe já está no limite.",
@@ -399,6 +432,33 @@ DILEMAS = {
     ("verba", "Pagar hora extra", -4000, 6, -2, "Fecharam tudo, e fecharam bem.", {}),
     ("moral", "Sábado sem extra", 0, 0, -20, "O grupo do WhatsApp está em silêncio absoluto.", {}),
     ("devolver", "“Faz por telefone e marca remota”", 4000, -5, 0, "Número batido. Ninguém perguntou nada.", {"risco": (0.85, 2, -13000, -22, -5, "Auditoria: visitas remotas sem justificativa. Fez sol o mês inteiro.")})),
+  D("contratacao", "Currículo do vereador", "Chegou um currículo com recomendação do vereador. Existe vaga, mas o candidato nunca viu uma vaca de perto.",
+    ("tecnico", "Contratar e treinar", -3500, 2, 4, "Aprendeu rápido. A vaca ainda não confia nele.", {}),
+    ("glosar", "Agradecer e seguir o processo seletivo", 0, 3, 0, "O vereador não ligou. A mãe do candidato ligou três vezes.", {}),
+    ("devolver", "Aceitar sem seleção, pra agradar", 0, -5, -6, "Contratado. O clima na equipe ficou esquisito.",
+     {"risco": (0.6, 2, -9000, -12, -4, "Auditoria: contratação sem processo seletivo.")})),
+  D("benchmarking", "Produtor-referência", "Um produtor da sua carteira dobrou o lucro em um ano e topa contar como fez.",
+    ("verba", "Levar ele nos dias de campo", -3000, 12, 6, "Falou 40 minutos sem parar. A plateia anotou até a receita de bolo.", {}),
+    ("produtores", "Gravar um vídeo curto", -1200, 7, 4, "O vídeo ficou bom. A vaca roubou a cena e virou figurinha.", {}),
+    ("glosar", "Guardar a história pra você", 0, -3, -2, "A regional vizinha ficou sabendo e chamou ele pra falar lá.", {})),
+  D("proposta_rival", "Parceria com a vizinha", "A regional vizinha propõe dividir o aluguel de uma caminhonete extra pra época de pico.",
+    ("verba", "Topar e dividir o custo", -2500, 6, 4, "Deu certo. Só a disputa de quem lava o carro continua sem solução.", {}),
+    ("supervisor", "Topar, com contrato escrito", -1500, 8, 0, "Papel assinado, carro dividido, ninguém brigou. Primeira vez.", {}),
+    ("moral", "Recusar, a gente se vira", 0, -3, 2, "A equipe gostou da autonomia. Os carros nem tanto.", {})),
+  D("verba", "13º antecipado", "Um erro de calendário fez o 13º da equipe vencer antes do previsto, e o caixa não estava preparado.",
+    ("verba", "Pagar tudo agora", -6000, 0, 10, "O grupo do WhatsApp virou festa. O caixa virou dieta.", {}),
+    ("moral", "Parcelar em duas vezes", -2500, 0, -8, "Ninguém reclamou alto. Todo mundo reclamou baixo.", {}),
+    ("verba", "Pedir adiantamento à Central", 0, -2, -2, "A Central adiantou, mas fez uma observação no processo. Em negrito.",
+     {"risco": (0.35, 2, -4000, -5, 0, "A Central cobrou o adiantamento com juros e muita paciência.")})),
+  D("auditoria", "Visita surpresa", "A Central apareceu sem avisar e pediu dez relatórios do mês passado.",
+    ("qualidade", "Mostrar tudo, com os erros marcados", 0, 6, 3, "A honestidade rendeu até elogio. E um pedido de mais cópias.", {}),
+    ("investigar", "Fazer uma conferência rápida antes", -800, 8, -2, "Achou dois erros pequenos e corrigiu. A Central achou outros dois, mas gostou da iniciativa.", {}),
+    ("verba", "Pedir três dias pra “arrumar”", -1500, 2, -3, "Arrumaram. A Central percebeu que arrumaram.",
+     {"risco": (0.5, 2, -5000, -8, 0, "A Central comparou as datas de alteração. Elas não combinavam com a história.")})),
+  D("conflito", "O supervisor e o primo", "Um técnico acusa o supervisor de dar as melhores rotas pro primo dele.",
+    ("investigar", "Apurar com calma", -2000, 8, -2, "Era meio verdade. A rota do primo agora é a pior de todas.", {}),
+    ("supervisor", "Conversar só com o supervisor", 0, 2, -4, "Ele jurou que não era nada. Duas semanas depois as rotas mudaram sozinhas.", {}),
+    ("moral", "Dizer que é fofoca", 0, -5, -10, "O técnico ouviu e pediu pra falar com o RH. A regional não tem RH.", {"sai": 0.3})),
  ],
  "late": [
   D("relatorio", "Política: visitas sem foto", "12% das visitas da regional chegam sem foto válida. Qual regra você cria?",
@@ -417,6 +477,29 @@ DILEMAS = {
     ("trofeu", "Apresentar com os números reais", -4000, 10, 12, "Aplaudiram de pé.", {}),
     ("verba", "Caprichar nos números", 12000, -10, 0, "Impressionante.", {"risco": (0.6, 2, -28000, -25, -8, "Alguém na plateia sabia fazer conta.")}),
     ("moral", "Mandar um técnico apresentar", -2000, 5, 18, "Ele chorou no palco. A equipe nunca esteve tão unida.", {})),
+  D("relatorio", "Meta de formados", "A Central pediu mais formados neste ano, e o número que o sistema mostra está abaixo da meta.",
+    ("glosar", "Reportar o número real", 0, 10, -4, "A Central não gostou do número. Gostou da honestidade, por escrito.", {}),
+    ("capacitacao", "Reforçar as turmas atrasadas", -5000, 12, 5, "Trabalho de formiga. O número subiu de verdade, devagar.", {}),
+    ("verba", "Contar turmas que ainda não terminaram", 9000, -10, 2, "O gráfico ficou lindo. A aula de matemática dos auditores será outra.",
+     {"risco": (0.7, 2, -22000, -22, -6, "A Central conferiu as turmas contadas antes da hora.")})),
+  D("conflito", "O técnico estrela", "Seu técnico de melhor resultado quer carro novo, bônus e uma sala só dele.",
+    ("verba", "Dar o bônus e o carro", -8000, 4, 10, "Ele ficou. Os outros também querem agora.", {}),
+    ("trofeu", "Criar um prêmio de desempenho pra todos", -4500, 8, 8, "Virou competição saudável. Até o Valdir está se esforçando.", {}),
+    ("moral", "Negar tudo", 0, -4, -12, "Ele pediu conta, ou pelo menos pensou em pedir.", {"sai": 0.5})),
+  D("capacitacao", "Universidade interna", "Dá pra montar uma trilha de formação pros técnicos novos, com aulas aos sábados.",
+    ("verba", "Montar a trilha completa", -7500, 16, 6, "Os novos chegam sabendo. Os antigos pediram pra assistir.", {}),
+    ("tecnico", "Só pra quem pedir", -2500, 7, 2, "Foram poucos, mas os que foram nunca mais erraram a sincronização.", {}),
+    ("glosar", "Não vale o custo", 0, -6, -3, "Os novos continuam aprendendo na marra. A marra tem custo.", {})),
+  D("benchmarking", "Visita de outra regional", "Uma regional do estado vizinho quer conhecer o seu jeito de trabalhar.",
+    ("verba", "Receber com tudo organizado", -3000, 10, 8, "Apresentou, serviu café, ganhou um elogio e um pedido de cópia do método.", {}),
+    ("produtores", "Levar eles pra visitar um produtor", -1500, 8, 6, "O produtor encheu a visita de histórias. Os visitantes encheram de perguntas.", {}),
+    ("moral", "Dizer que está sem agenda", 0, -2, -2, "Eles foram na regional ao lado, que agradeceu com um churrasco.", {})),
+  D("auditoria", "Denúncia anônima", "Chegou um bilhete anônimo dizendo que um supervisor está inflando números.",
+    ("investigar", "Abrir apuração formal", -6000, 16, -4, "Havia um caso, sim, pequeno. Foi tratado e registrado.", {}),
+    ("supervisor", "Pedir explicações ao supervisor", -1000, 4, -6, "Ele explicou tudo com tabela. Não convenceu, não desmentiu.",
+     {"risco": (0.5, 3, -14000, -18, -5, "A denúncia era verdadeira, e agora o jornal da cidade sabe.")}),
+    ("verba", "Rasgar o bilhete", 0, -8, 0, "Foi o primeiro erro do mês. O segundo foi não contar pra ninguém.",
+     {"risco": (0.65, 3, -24000, -22, -8, "O bilhete reapareceu na Central. Com cópia.")})),
  ],
 }
 
@@ -461,7 +544,13 @@ def montar_mes(j):
     n_dil = 1 if total <= 4 else (2 if total <= 6 else 3)
     resto = [relatorio(j, novo[0] if novo else None) if (j["caderno"] or novo) else None for _ in range(total - n_dil)]
     resto = [x for x in resto if x]
-    resto += [dilema(j, m) for m in random.sample(pool, n_dil)]
+    escolhidos = []                      # sem repetir o mesmo dilema no mesmo mês
+    for m in random.sample(pool, len(pool)):
+        if m not in escolhidos:
+            escolhidos.append(m)
+        if len(escolhidos) == n_dil:
+            break
+    resto += [dilema(j, m) for m in escolhidos]
     random.shuffle(resto)
     j["fila"] = fila + resto
 
