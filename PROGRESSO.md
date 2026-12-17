@@ -51,6 +51,9 @@ O Valdir usa o arquivo `assets\00_teste\teste_valdir.png`; o jogo já procura l�
 - [x] Limite de 2 "Mandar investigar" por mês (constante `LIMITE_INVEST`)
 - [x] 17 dilemas novos (total 31: 11 início, 11 meio, 9 fim), 30 nomes de sítio e 15 falas de técnico. Usam as 12 artes de carta que já existem. Corrigido: o mesmo dilema não repete mais no mesmo mês
 - [x] Botão "Sair" (encerra a sessão no servidor), "Voltar" nas Novidades e na história, e tecla Esc para fechar janelas
+- [x] Auditoria de relatórios única: quando ela vem, cobra todos os relatórios irregulares pendentes de uma vez e zera a conta (não volta depois pelos mesmos erros). Os relatórios de um mesmo mês e os que esperam auditoria evitam repetir o tipo de erro. Dilemas de risco seguem no prazo próprio
+- [x] Ilustração da carta de decisão e do aviso de fim de mês: inteira (4:3), grande e centralizada no topo, sem cortar nem esticar (antes aparecia uma faixa cortada e borrada)
+- [x] Relatório de técnico sem nome mostra o ícone da botina (antes aparecia um quadrado vazio)
 - [x] Backup automático: uma cópia do save por dia em `jogo\dados\backup\`, guarda as 14 mais recentes (não vai pro GitHub)
 - [x] Simulação em 17/12: 300 jogadores aleatórios por 40 meses sem erro; um jogador competente simulado chega à 1ª promoção em torno do mês 39 (entre 21 e 105)
 - [ ] Testar de um PC pro outro na rede (e o aviso do firewall)
