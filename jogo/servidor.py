@@ -96,7 +96,8 @@ def estado(chave):
     e = resumo(chave, j)
     e.update(verba=j["verba"], moral=j["moral"], mes=j["mes"], sups=j["sups"], vida=j["vida"],
              fase=R.fase(j), teto=R.teto_tecnicos(j), teto_vida=R.VIDAS[j["vida"]]["teto"],
-             techs=[{"id": t, "nome": R.TECNICOS[t]} for t in j["techs"]], anonimos=j["anonimos"],
+             techs=[{"id": t, "nome": R.TECNICOS[t], "perfil": R.TRACOS.get(t, (0, None, ""))[2]} for t in j["techs"]],
+             anonimos=j["anonimos"], invest_restam=max(0, R.LIMITE_INVEST - j.get("invest", 0)),
              turmas=j["turmas"], veiculo=j["veiculo"], deco=j["deco"], trofeus=j["trofeus"],
              caderno=[{"titulo": x[2], "texto": x[3]} for x in R.CONCEITOS if x[0] in j["caderno"]],
              pendentes=len(j["fila"]), carta=carta_publica(j["fila"][0] if j["fila"] else None),

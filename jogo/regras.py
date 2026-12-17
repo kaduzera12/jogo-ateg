@@ -26,6 +26,23 @@ TECNICOS = {
     "edson": "Edson", "ze_do_leite": "Zé do Leite", "dona_neusa": "Dona Neusa",
 }
 LENDARIOS = {"ze_do_leite": 40000, "dona_neusa": 60000}
+LIMITE_INVEST = 2               # "Mandar investigar" por mês
+# traço de cada técnico: (chance de o relatório vir irregular, erro mais comum, dica mostrada na Equipe)
+# o erro mais comum só vale se o jogador já aprendeu a regra (está no caderno)
+TRACOS = {
+    "valdir": (0.75, "fotos", "Experiente. Os relatórios dele são sempre bonitos demais."),
+    "junior": (0.55, "orientacoes", "Recém-formado, ainda aprendendo o sistema."),
+    "cleide": (0.10, None, "Organizadíssima. Quase nunca erra."),
+    "antonio": (0.45, "fotos", "Querido por todos, mas o celular não colabora."),
+    "bia": (0.30, None, "Animada e caprichosa, às vezes se empolga."),
+    "tiao": (0.50, "horarios", "Sempre cansado, vive correndo contra o relógio."),
+    "keila": (0.25, None, "Tecnológica e confiável."),
+    "joca": (0.35, None, "Gentil, mas se distrai com os bichos."),
+    "luana": (0.20, None, "Concentrada e cuidadosa."),
+    "edson": (0.40, "remota", "Ambicioso, de olho no mercado."),
+    "ze_do_leite": (0.05, None, "Lendário. Raramente erra."),
+    "dona_neusa": (0.05, None, "Lendária. Já viu de tudo."),
+}
 CADEIAS = ["leite", "corte", "horta"]
 VEICULOS = [
     {"nome": "Hatch com escada", "preco": 0, "bonus": 0},
@@ -113,6 +130,7 @@ def comecar_vida(j, nomeados):
     v = VIDAS[j["vida"]]
     j.update(verba=8000, qual=70, moral=70, mes=1, sups=0, veiculo=0, sequencia=0,
              bombas=[], fila=[], extras=[], politicas=[], resultado=None)
+    j["invest"] = 0
     j["techs"] = list(nomeados)[:v["inicio"]]
     j["anonimos"] = v["inicio"] - len(j["techs"])
     j["turmas"] = [{"cadeia": CADEIAS[i % 3], "mes": 1} for i in range(v["inicio"])]
@@ -212,10 +230,19 @@ def op(icone, texto, sub, msg, ef=None, **extra):
 
 def relatorio(j, conceito=None, treino=False):
     sabe = [c for c in ORDEM if c in j["caderno"] or c == conceito]
-    ruim = True if treino else random.random() < 0.5
+    tid = random.choice(j["techs"]) if j["techs"] and random.random() < 0.75 else None
+    chance, tipico, _ = TRACOS.get(tid, (0.5, None, ""))
+    ruim = True if treino else random.random() < chance
     erro = None
     if ruim:
-        erro = conceito if (conceito and (treino or random.random() < 0.6)) else random.choice(sabe)
+        if treino:
+            erro = conceito
+        elif tipico in sabe and random.random() < 0.5:
+            erro = tipico
+        elif conceito and random.random() < 0.6:
+            erro = conceito
+        else:
+            erro = random.choice(sabe)
     remota = (erro == "remota") or (erro is None and "remota" in sabe and random.random() < 0.18)
     r = {"fotos": ["produtor_ok", "recomendacao_ok"], "ini": random.randrange(7 * 60, 9 * 60, 5),
          "dur": random.randrange(230, 260, 5), "outras": [], "tec": 2, "ger": 1,
@@ -290,7 +317,6 @@ def relatorio(j, conceito=None, treino=False):
     if extra:
         h += "<p>" + "<br>".join(extra) + "</p>"
 
-    tid = random.choice(j["techs"]) if j["techs"] and random.random() < 0.75 else None
     quem = TECNICOS[tid] if tid else "técnico da equipe"
     pag = din(j, 1500)
     if ruim:
@@ -447,7 +473,12 @@ def decidir(j, carta_id, indice):
     if not 0 <= indice < len(c["ops"]):
         raise ValueError("Opção inválida.")
     o = c["ops"][indice]
+    investiga = c.get("relatorio") and o["icone"] == "investigar"
+    if investiga and j.get("invest", 0) >= LIMITE_INVEST:
+        raise ValueError("Você já mandou investigar %d vezes neste mês. Decida este com o que você sabe." % LIMITE_INVEST)
     j["fila"].pop(0)
+    if investiga:
+        j["invest"] = j.get("invest", 0) + 1
     ef = dict(o["ef"])
     aplicar(j, ef)
     if o.get("aprende"):
@@ -519,6 +550,7 @@ def fechar_mes(j):
         linhas.append("🔻 <b>Caixa no vermelho.</b> O salário atrasou. Moral -15, qualidade -5.")
 
     j["mes"] += 1
+    j["invest"] = 0
     agora = [b for b in j["bombas"] if b["mes"] <= j["mes"]]
     j["bombas"] = [b for b in j["bombas"] if b["mes"] > j["mes"]]
     for b in agora:

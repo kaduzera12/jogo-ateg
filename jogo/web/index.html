@@ -244,10 +244,13 @@ function mesa(){
   }
   const o=el('div','ops');
   k.ops.forEach((op,n)=>{
-    const b=botao(op.t+(op.s?`<small>${op.s}</small>`:''),async()=>{
+    const inv=op.icone==='investigar'&&k.relatorio;
+    const sub=inv?`${op.s} · restam ${E.invest_restam} neste mês`:op.s;
+    const b=botao(op.t+(sub?`<small>${sub}</small>`:''),async()=>{
       const j=await api('decidir',{carta:k.id,opcao:n}); if(!j)return;
       if(j.resultado)resultado(j.resultado);else if(E.carta)mesa();else escritorio();
     },k.aula?'prim':'',op.icone);
+    if(inv&&E.invest_restam<1)b.disabled=true;
     o.append(b)});
   c.append(o);
   const r=el('div','ops');
@@ -290,7 +293,7 @@ function equipe(){
     botao(`Contratar supervisor<small>${fmt(E.custos.supervisor)} · pede 70% de qualidade e 40% de moral</small>`,()=>gestao({tipo:'supervisor'},equipe),'','supervisor'));
   c.append(o);
   const g=el('div','grade');g.style.marginTop='1em';
-  E.techs.forEach(t=>{const d=el('div','item');d.append(moldura(P.tecnico(t.id),'🧢'),el('b','',esc(t.nome)));g.append(d)});
+  E.techs.forEach(t=>{const d=el('div','item');d.append(moldura(P.tecnico(t.id),'🧢'),el('b','',esc(t.nome)),el('small','',esc(t.perfil||'')));g.append(d)});
   const SUP=['marta','02','03','04'];
   for(let i=0;i<Math.min(E.sups,4);i++){const d=el('div','item');d.append(moldura(P.sup(SUP[i]),'📋'),el('b','','Supervisão '+(i+1)));g.append(d)}
   c.append(g);
