@@ -5,6 +5,29 @@
 
 ---
 
+## Rodada 4 de ajustes executada em 17/12/2026 (`AJUSTES_RODADA_4_GEMINI.md` — 4 fotos de relatório sem rosto identificável)
+
+Gerador do Antigravity estava em cota esgotada (`HTTP 429`); todas as 4 foram executadas via Chrome CDP (Gemini Web), revisadas pelo checklist de cada item e prontas para conferência do Claude:
+
+- [x] `assets/04_fotos_relatorio/foto_produtor_ok.png` (`800x600`) — dois personagens bem menores (~35% da altura), rostos genéricos sem bigode com sombra do chapéu sobre os olhos; técnico segurando prancheta pelo verso de madeira + prendedor
+- [x] `assets/04_fotos_relatorio/foto_recomendacao_ok.png` (`800x600`) — dois personagens de costas em três quartos olhando para o cocho; técnico apontando com a mão direita (5 dedos) e segurando a prancheta pelo verso de madeira na mão esquerda ao lado do corpo
+- [x] `assets/04_fotos_relatorio/foto_selfie.png` (`800x600`) — técnico genérico sozinho no carro com óculos escuros grandes, chapéu aba baixa, sem bigode, braço estendido para a lente (sem celular) e outra mão no volante (5 dedos)
+- [x] `assets/04_fotos_relatorio/foto_montagem.png` (`800x600`) — técnico de costas (sem rosto visível) recortado com contorno branco serrilhado, luz fria/chapada e pés flutuando sem sombra; anatomia e vaca corretas
+
+---
+
+## Rodada 3 de ajustes executada em 17/12/2026 (`AJUSTES_RODADA_3_GEMINI.md` — 5 imagens)
+
+Todas executadas via Chrome CDP (Gemini Web), revisadas pelo checklist de cada ajuste e prontas para conferência do Claude:
+
+- [x] `assets/04_fotos_relatorio/foto_produtor_ok.png` (`800x600`) — prancheta virada para o técnico (verso de madeira + prendedor visíveis, igual a `foto_recomendacao_ok.png` e `foto_horta_ok.png`)
+- [x] `assets/10_entrada/historia_1.png` (`1920x1080`) — primeira pessoa, sem nenhum personagem/sombra; maleta marrom apoiada no chão diante da porta torta
+- [x] `assets/10_entrada/historia_2.png` (`1920x1080`) — primeira pessoa, sem o coordenador em primeiro plano; apenas Marta estendendo a chave com chaveiro verde em direção à câmera
+- [x] `assets/05_cartas/carta_clima.png` (`1024x768`) — caminhonete afundada na lama grossa até a borda inferior das portas, carroceria reta e alinhada
+- [x] `assets/02_personagens/produtores/produtor_08.png` (`1024x1024`) — porteira de fazenda opaca (4 tábuas com frestas escuras sem magenta vazando, trava diagonal, mourões com corte reto, dobradiças, corrente com cadeado e trechos curtos de cerca)
+
+---
+
 ## Última rodada executada em 17/12/2026 (Lotes 12, 13 e 14 — 12 imagens)
 
 Todas revisadas pelo checklist 6.3 do `INSTRUCOES_GEMINI.md` e prontas para conferência final do Claude:
